@@ -1,0 +1,113 @@
+{
+  "baseline": {
+    "n_test": 45232,
+    "precision": 0.7457651313285116,
+    "recall": 0.4943228411026304,
+    "f1": 0.5945525587041463,
+    "roc_auc": 0.6017494998943187,
+    "fpr_normal": 0.3950170042880379,
+    "recall_by_endpoint_class": {
+      "overload": {
+        "support": 286,
+        "recall": 0.9965034965034965
+      },
+      "unbalance": {
+        "support": 0,
+        "recall": null
+      },
+      "spike": {
+        "support": 91,
+        "recall": 0.967032967032967
+      },
+      "bearing_wear": {
+        "support": 31329,
+        "recall": 0.4883654122378627
+      }
+    },
+    "n_train": 20000
+  },
+  "anomaly": {
+    "n_test": 45265,
+    "precision": 0.7960307896613629,
+    "recall": 0.9958160283033379,
+    "f1": 0.8847856986660836,
+    "roc_auc": 0.9895873603241171,
+    "fpr_normal": 0.65,
+    "recall_by_endpoint_class": {
+      "overload": {
+        "support": 286,
+        "recall": 1.0
+      },
+      "unbalance": {
+        "support": 0,
+        "recall": null
+      },
+      "spike": {
+        "support": 91,
+        "recall": 0.9230769230769231
+      },
+      "bearing_wear": {
+        "support": 31329,
+        "recall": 1.0
+      }
+    },
+    "threshold_p99_calibration": 0.003969073427304048,
+    "n_train": 20000,
+    "n_calibration_normal": 17837,
+    "n_iterations": 15
+  },
+  "protocol": {
+    "source_sha256": "20d54df8fe8e502f2db62e6bb718fbb823baae22352466b6e79bdd5ff23e395e",
+    "source_name": "telemetry_history.csv",
+    "n_rows": 129600,
+    "seed": 42,
+    "max_train": 20000,
+    "split": "chronological 50% train / 15% calibration / 35% test; purge 64 rows",
+    "partitions": [
+      {
+        "rows": 64800,
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2025-02-14T23:59:00+00:00",
+        "class_counts": {
+          "normal": 63610,
+          "overload": 576,
+          "unbalance": 490,
+          "spike": 124
+        }
+      },
+      {
+        "rows": 19376,
+        "start": "2025-02-15T01:04:00+00:00",
+        "end": "2025-02-28T11:59:00+00:00",
+        "class_counts": {
+          "normal": 18853,
+          "unbalance": 490,
+          "spike": 33
+        }
+      },
+      {
+        "rows": 45296,
+        "start": "2025-02-28T13:04:00+00:00",
+        "end": "2025-03-31T23:59:00+00:00",
+        "class_counts": {
+          "bearing_wear": 31329,
+          "normal": 13590,
+          "overload": 286,
+          "spike": 91
+        }
+      }
+    ],
+    "versions": {
+      "python": "3.13.11",
+      "sklearn": "1.8.0",
+      "numpy": "2.2.3"
+    },
+    "limitations": [
+      "Synthetic single motor trajectory; not evidence of real-world fault recall.",
+      "Absent test classes have null recall; future bearing wear is intentionally unseen.",
+      "Anomaly target is any non-normal reading in window; per-class recall uses endpoint label.",
+      "Offline 20-feature baseline and window-32 AE differ from serving models.",
+      "RUL and shipped fault classifier are not evaluated by this command."
+    ]
+  }
+}

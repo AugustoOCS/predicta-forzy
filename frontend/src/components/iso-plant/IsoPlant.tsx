@@ -1,0 +1,520 @@
+"use client";
+
+// Planta isometrica 3D (three.js / R3F). Cada ativo com coordenada vira uma
+// maquina no chao de fabrica, posicionada por (position_x, position_y) ∈ [0,1].
+// Os motores usam a MESMA malha da pagina do ativo (three/MotorMesh), para o
+// mesmo equipamento nao parecer outro conforme a tela.
+// Carregado dinamicamente (ssr: false) pela pagina da planta.
+
+import { ContactShadows, Html, OrbitControls } from "@react-three/drei";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { ArrowRight, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Suspense, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
+
+import { BenchModel } from "@/components/BenchModel";
+import {
+  BENCH,
+  axPos,
+  bearingU,
+  DEFAULT_BENCH_POINTS,
+} from "@/lib/benchGeometry";
+import { MotorMesh } from "@/components/three/MotorMesh";
+import type { Asset } from "@/types";
+
+// -- dados de apoio ---------------------------------------------------------
+
+const STATUS_COLOR: Record<string, string> = {
+  ok: "#22c55e",
+  warning: "#f59e0b",
+  critical: "#ef4444",
+  unknown: "#64748b",
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  ok: "Operacional",
+  warning: "Atenção",
+  critical: "Crítico",
+  unknown: "Sem dados",
+};
+
+// Mundo (proporcao ~ da planta baixa 1000x640).
+const WORLD_W = 30;
+const WORLD_D = 18;
+
+/** (x,y) normalizado -> coordenadas do chao (x, z). */
+function toFloor(px: number | null, py: number | null): [number, number] {
+  return [((px ?? 0.5) - 0.5) * WORLD_W, ((py ?? 0.5) - 0.5) * WORLD_D];
+}
+
+function statusColor(status: string): string {
+  return STATUS_COLOR[status] ?? STATUS_COLOR.unknown;
+}
+
+// -- motor procedural (fallback / maquinas nao-heroi) -----------------------
+
+// -- uma maquina no chao ----------------------------------------------------
+
+interface MachineProps {
+  asset: Asset;
+  hero: boolean;
+  selected: boolean;
+  anySelected: boolean;
+  onSelect: (tag: string) => void;
+}
+
+function Machine({ asset, hero, selected, anySelected, onSelect }: MachineProps) {
+  const [x, z] = toFloor(asset.position_x, asset.position_y);
+  const color = statusColor(asset.status);
+  const scale = hero ? 1 : 0.62;
+  const dimmed = anySelected && !selected;
+
+  return (
+    <group
+      position={[x, 0, z]}
+      onClick={(e) => {
+        e.stopPropagation();
+        onSelect(asset.tag);
+      }}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        document.body.style.cursor = "pointer";
+      }}
+      onPointerOut={() => (document.body.style.cursor = "auto")}
+    >
+      {/* corpo da maquina (escalado); a badge fica fora, em altura de mundo */}
+      <group scale={scale}>
+        {/* anel de status no piso */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
+          <ringGeometry args={[1.85, 2.15, 48]} />
+          <meshBasicMaterial
+            color={color}
+            transparent
+            opacity={selected ? 0.95 : dimmed ? 0.3 : 0.5}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        {selected && (
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
+            <circleGeometry args={[1.85, 48]} />
+            <meshBasicMaterial color={color} transparent opacity={0.1} />
+          </mesh>
+        )}
+
+        {/* Mesma malha da pagina do ativo: um motor so no sistema inteiro. */}
+        <group scale={hero ? 1.55 : 1.0} position={[0, hero ? 0.75 : 0.5, 0]}>
+          <MotorMesh withFeet />
+        </group>
+      </group>
+
+      {/* Badge com tamanho de tela fixo (sem distanceFactor, para nao inflar a
+          mais proxima). Escondida quando este ativo esta selecionado - o card
+          ja mostra os dados - e esmaecida quando outro esta selecionado. */}
+      {!selected && (
+        <Html position={[0, hero ? 3.8 : 2.7, 0]} center zIndexRange={[20, 0]}>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(asset.tag);
+            }}
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-full border bg-slate-900/85 px-2.5 py-1 text-[11px] font-medium text-slate-100 shadow-md backdrop-blur transition"
+            style={{ borderColor: color, opacity: dimmed ? 0.35 : 1 }}
+          >
+            <span className="relative flex h-2 w-2">
+              {asset.status === "critical" && (
+                <span
+                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70"
+                  style={{ backgroundColor: color }}
+                />
+              )}
+              <span className="inline-flex h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+            </span>
+            <span className="font-semibold">{asset.tag}</span>
+            <span style={{ color }}>{STATUS_LABEL[asset.status] ?? asset.status}</span>
+          </button>
+        </Html>
+      )}
+    </group>
+  );
+}
+
+
+// -- bancada de bomba de teste (equipamento real da Forzy) ------------------
+// MTR-F01 e MTR-F02 nao sao dois motores: sao os dois MANCAIS deste conjunto.
+// Geometria nas medidas reais do CAD (@/lib/benchGeometry), escalada para o
+// mundo isometrico.
+
+/** Unidades de mundo por metro real. */
+const BENCH_SCALE = 3.0;
+/** Linha de centro do eixo (m). */
+const BENCH_CL = 0.55;
+const bx = (u: number) => axPos(u) * BENCH_SCALE;
+const bs = (m: number) => m * BENCH_SCALE;
+
+/** A bancada: malha do CAD real da Forzy, escalada para o mundo isometrico. */
+function BenchMesh() {
+  return (
+    <Suspense fallback={null}>
+      <group scale={BENCH_SCALE}>
+        <BenchModel />
+      </group>
+    </Suspense>
+  );
+}
+
+/** A bancada no chao da planta, com um sensor clicavel sobre cada mancal. */
+function BenchMachine({
+  assets,
+  parent,
+  selectedTag,
+  anySelected,
+  onSelect,
+}: {
+  /** Os pontos de medicao (mancais) que compoem o conjunto. */
+  assets: Asset[];
+  /** O EQUIPAMENTO que os agrupa; null se o pai nao veio na lista. */
+  parent: Asset | null;
+  selectedTag: string | null;
+  anySelected: boolean;
+  onSelect: (tag: string) => void;
+}) {
+  // Posicao do conjunto = media das coordenadas dos dois mancais.
+  const px = assets.reduce((acc, a) => acc + (a.position_x ?? 0.5), 0) / assets.length;
+  const py = assets.reduce((acc, a) => acc + (a.position_y ?? 0.5), 0) / assets.length;
+  const [x, z] = toFloor(px, py);
+
+  // Anel do conjunto = pior status entre os mancais.
+  const rank = (st: string) => (st === "critical" ? 3 : st === "warning" ? 2 : st === "ok" ? 1 : 0);
+  const worst = assets.reduce((w, a) => (rank(a.status) > rank(w) ? a.status : w), "unknown");
+  const ringColor = statusColor(worst);
+  const benchSelected =
+    assets.some((a) => a.tag === selectedTag) || parent?.tag === selectedTag;
+  const dimmed = anySelected && !benchSelected;
+
+  return (
+    <group
+      position={[x, 0, z]}
+      // O CORPO do conjunto abre o equipamento, como o MTR-001 ja fazia. As
+      // esferas dos mancais dao stopPropagation, entao clicar num sensor
+      // continua indo para o ponto de medicao: os dois caminhos convivem.
+      onClick={(e) => {
+        e.stopPropagation();
+        if (parent) onSelect(parent.tag);
+      }}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        document.body.style.cursor = "pointer";
+      }}
+      onPointerOut={() => (document.body.style.cursor = "auto")}
+    >
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
+        <ringGeometry args={[2.4, 2.75, 56]} />
+        <meshBasicMaterial
+          color={ringColor}
+          transparent
+          opacity={benchSelected ? 0.95 : dimmed ? 0.3 : 0.5}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+
+      <BenchMesh />
+
+      {/* Alvo de clique do conjunto. A malha do CAD tem vaos, e o raio do
+          mouse passava entre as pecas: sem esta caixa invisivel, "clicar no
+          motor" so funcionava por sorte. Nao recebe sombra nem aparece. */}
+      <mesh position={[0, bs(BENCH_CL * 0.7), 0]} visible={false}>
+        <boxGeometry args={[bs(BENCH.skid.len * 1.05), bs(0.85), bs(BENCH.skid.w * 1.1)]} />
+      </mesh>
+
+      {/* um sensor clicavel sobre cada mancal */}
+      {DEFAULT_BENCH_POINTS.map((point) => {
+        const asset = assets.find((a) => a.tag === point.tag);
+        if (!asset) return null;
+        const color = statusColor(asset.status);
+        const isSel = selectedTag === point.tag;
+        const yTop = bs(BENCH_CL + BENCH.bearing.r + 0.05);
+        return (
+          <group key={point.tag} position={[bx(bearingU(point)), yTop, 0]}>
+            <mesh
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(point.tag);
+              }}
+              onPointerOver={(e) => {
+                e.stopPropagation();
+                document.body.style.cursor = "pointer";
+              }}
+              onPointerOut={() => (document.body.style.cursor = "auto")}
+              scale={isSel ? 1.5 : 1}
+              castShadow
+            >
+              <sphereGeometry args={[0.16, 16, 16]} />
+              <meshStandardMaterial
+                color={color}
+                emissive={color}
+                emissiveIntensity={isSel ? 0.9 : 0.4}
+                roughness={0.25}
+              />
+            </mesh>
+            {!isSel && (
+              // Os mancais distam so ~95 mm no real: separa os badges em X e Y
+              // para nao se sobreporem na planta.
+              <Html
+                position={point.side === "bomba" ? [-0.75, 0.45, 0] : [0.75, 1.15, 0]}
+                center
+                zIndexRange={[20, 0]}
+              >
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelect(point.tag);
+                  }}
+                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border bg-slate-900/85 px-2 py-0.5 text-[10px] font-medium text-slate-100 shadow-md backdrop-blur transition"
+                  style={{ borderColor: color, opacity: dimmed ? 0.35 : 1 }}
+                >
+                  <span className="inline-flex h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
+                  <span className="font-semibold">{point.tag}</span>
+                </button>
+              </Html>
+            )}
+          </group>
+        );
+      })}
+
+      {/* Rotulo do conjunto — CLICAVEL. Era um <div> morto: pela planta so
+          dava para abrir os sensores, e o equipamento inteiro so pela arvore
+          lateral. Os badges dos mancais continuam ali para descer ao ponto. */}
+      <Html position={[0, bs(1.35), 0]} center zIndexRange={[20, 0]}>
+        <button
+          type="button"
+          disabled={!parent}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (parent) onSelect(parent.tag);
+          }}
+          title={parent ? `Abrir ${parent.tag}` : undefined}
+          className="whitespace-nowrap rounded-full border bg-slate-900/85 px-2.5 py-1 text-[11px] font-semibold text-slate-100 shadow-md backdrop-blur transition enabled:hover:border-cyan-500 enabled:hover:text-white"
+          style={{
+            opacity: dimmed ? 0.4 : 1,
+            borderColor: benchSelected ? ringColor : "#334155",
+          }}
+        >
+          {parent?.name ?? "Conjunto"}
+          <span className="ml-1.5 font-normal text-slate-400">
+            · {assets.length} {assets.length === 1 ? "mancal" : "mancais"}
+          </span>
+        </button>
+      </Html>
+    </group>
+  );
+}
+
+// -- cena -------------------------------------------------------------------
+
+function Scene({
+  assets,
+  benchAssets,
+  benchParent,
+  heroTag,
+  selectedTag,
+  onSelect,
+}: {
+  assets: Asset[];
+  benchAssets: Asset[];
+  benchParent: Asset | null;
+  heroTag: string | null;
+  selectedTag: string | null;
+  onSelect: (tag: string | null) => void;
+}) {
+  return (
+    <>
+      <color attach="background" args={["#020617"]} />
+      <fog attach="fog" args={["#020617", 26, 52]} />
+      <ambientLight intensity={0.55} />
+      <hemisphereLight intensity={0.35} color="#38bdf8" groundColor="#0f172a" />
+      <directionalLight position={[10, 16, 8]} intensity={1.3} castShadow shadow-mapSize={[1024, 1024]}>
+        <orthographicCamera attach="shadow-camera" args={[-18, 18, 18, -18, 0.1, 60]} />
+      </directionalLight>
+      <directionalLight position={[-10, 6, -8]} intensity={0.3} color="#67e8f9" />
+
+      {/* chao */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0, 0]}
+        receiveShadow
+        onPointerMissed={() => onSelect(null)}
+      >
+        <planeGeometry args={[WORLD_W + 8, WORLD_D + 8]} />
+        <meshStandardMaterial color="#0b1220" metalness={0.2} roughness={0.9} />
+      </mesh>
+      <gridHelper
+        args={[Math.max(WORLD_W, WORLD_D) + 8, 32, "#1e293b", "#0f1729"]}
+        position={[0, 0.01, 0]}
+      />
+      <ContactShadows position={[0, 0.02, 0]} scale={WORLD_W + 8} blur={2.2} opacity={0.5} far={12} />
+
+      {benchAssets.length > 0 && (
+        <BenchMachine
+          assets={benchAssets}
+          parent={benchParent}
+          selectedTag={selectedTag}
+          anySelected={selectedTag !== null}
+          onSelect={onSelect}
+        />
+      )}
+
+      {assets.map((asset) => (
+        <Machine
+          key={asset.id}
+          asset={asset}
+          hero={asset.tag === heroTag}
+          selected={asset.tag === selectedTag}
+          anySelected={selectedTag !== null}
+          onSelect={onSelect}
+        />
+      ))}
+
+      <OrbitControls
+        makeDefault
+        enableDamping
+        enablePan={false}
+        target={[0, 0.8, 0]}
+        minDistance={12}
+        maxDistance={40}
+        minPolarAngle={0.35}
+        maxPolarAngle={1.15}
+      />
+    </>
+  );
+}
+
+// -- card de detalhe (overlay HTML) -----------------------------------------
+
+function DetailCard({ asset, onClose }: { asset: Asset; onClose: () => void }) {
+  const router = useRouter();
+  const color = statusColor(asset.status);
+  const specs: Array<[string, string]> = [
+    ["Fabricante", asset.manufacturer ?? "—"],
+    ["Modelo", asset.model ?? "—"],
+    ["Potência", asset.power_kw != null ? `${asset.power_kw} kW` : "—"],
+    ["Rotação", asset.nominal_rpm != null ? `${asset.nominal_rpm} rpm` : "—"],
+  ];
+
+  return (
+    <div className="absolute bottom-4 left-4 z-40 w-72 rounded-xl border border-slate-700 bg-slate-900/95 p-4 shadow-2xl backdrop-blur">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-xs uppercase tracking-wide text-slate-500">{asset.asset_type}</p>
+          <h3 className="text-lg font-semibold text-slate-100">{asset.name ?? asset.tag}</h3>
+          <p className="text-xs text-slate-400">{asset.tag}</p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Fechar"
+          className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="mt-3 flex items-center gap-2 rounded-lg px-2 py-1.5" style={{ backgroundColor: `${color}1a` }}>
+        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
+        <span className="text-sm font-medium" style={{ color }}>
+          {STATUS_LABEL[asset.status] ?? asset.status}
+        </span>
+      </div>
+
+      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+        {specs.map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-xs text-slate-500">{k}</dt>
+            <dd className="text-slate-200">{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <button
+        type="button"
+        onClick={() => router.push(`/asset/${asset.tag}`)}
+        className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-500 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+      >
+        Abrir ativo
+        <ArrowRight className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
+
+// -- componente principal ---------------------------------------------------
+
+export default function IsoPlant({ assets }: { assets: Asset[] }) {
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
+  // Motor "heroi": maior potencia (empate -> primeiro). Recebe o modelo real.
+  const placed = useMemo(
+    () => assets.filter((a) => a.position_x !== null && a.position_y !== null),
+    [assets],
+  );
+  // Pontos de medicao (parent_tag preenchido) formam UM equipamento, desenhado
+  // uma vez so. Antes o agrupamento era por TAG fixa; com parent_tag ele vale
+  // para qualquer conjunto que venha a existir, sem editar constante.
+  const benchAssets = useMemo(() => placed.filter((a) => a.parent_tag), [placed]);
+  const otherAssets = useMemo(() => placed.filter((a) => !a.parent_tag), [placed]);
+  // O pai nao tem coordenada propria (nao entra em `placed`), mas esta na lista.
+  const benchParent = useMemo(() => {
+    const tag = benchAssets[0]?.parent_tag;
+    return tag ? (assets.find((a) => a.tag === tag) ?? null) : null;
+  }, [assets, benchAssets]);
+
+  const heroTag = useMemo(() => {
+    const motors = otherAssets.filter((a) => a.asset_type === "motor");
+    const pool = motors.length ? motors : otherAssets;
+    if (!pool.length) return null;
+    return pool.reduce((best, a) => ((a.power_kw ?? 0) > (best.power_kw ?? 0) ? a : best)).tag;
+  }, [otherAssets]);
+
+  // Procura na lista inteira, nao so em `placed`: o conjunto nao tem
+  // coordenada propria e ficaria sem card ao ser selecionado.
+  const selected = assets.find((a) => a.tag === selectedTag) ?? null;
+
+  return (
+    <div className="relative h-[70vh] min-h-[520px] w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+      <Canvas
+        shadows
+        dpr={[1, 2]}
+        camera={{ position: [0, 18, 25], fov: 32 }}
+      >
+        <Scene
+          assets={otherAssets}
+          benchAssets={benchAssets}
+          benchParent={benchParent}
+          heroTag={heroTag}
+          selectedTag={selectedTag}
+          onSelect={setSelectedTag}
+        />
+      </Canvas>
+
+      {/* legenda */}
+      <div className="pointer-events-none absolute right-4 top-4 z-40 flex flex-col gap-1 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs text-slate-300 backdrop-blur">
+        {(["ok", "warning", "critical", "unknown"] as const).map((s) => (
+          <div key={s} className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: STATUS_COLOR[s] }} />
+            {STATUS_LABEL[s]}
+          </div>
+        ))}
+      </div>
+
+      {selected && <DetailCard asset={selected} onClose={() => setSelectedTag(null)} />}
+
+      {placed.length === 0 && (
+        <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-400">
+          Nenhum ativo posicionado nesta planta.
+        </div>
+      )}
+    </div>
+  );
+}

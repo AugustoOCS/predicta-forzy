@@ -1,0 +1,244 @@
+{
+  "artifact_sha256": "90b753c2adf037e21fcc022956af58236f9dc8900c83b21d4c5f5195a76b98fb",
+  "train42_replay": {
+    "n_test": 129600,
+    "macro_f1": 0.982285363788898,
+    "report": {
+      "bearing_wear": {
+        "precision": 0.9994576660498947,
+        "recall": 1.0,
+        "f1-score": 0.9997287594734743,
+        "support": 31329.0
+      },
+      "normal": {
+        "precision": 0.9997505301234876,
+        "recall": 0.9999896029361308,
+        "f1-score": 0.9998700522389999,
+        "support": 96181.0
+      },
+      "overload": {
+        "precision": 0.9988372093023256,
+        "recall": 0.9965197215777262,
+        "f1-score": 0.9976771196283392,
+        "support": 862.0
+      },
+      "spike": {
+        "precision": 1.0,
+        "recall": 0.842741935483871,
+        "f1-score": 0.9146608315098468,
+        "support": 248.0
+      },
+      "unbalance": {
+        "precision": 0.9989806320081549,
+        "recall": 1.0,
+        "f1-score": 0.9994900560938297,
+        "support": 980.0
+      },
+      "accuracy": 0.9996682098765433,
+      "macro avg": {
+        "precision": 0.9994052074967726,
+        "recall": 0.9678502519995457,
+        "f1-score": 0.982285363788898,
+        "support": 129600.0
+      },
+      "weighted avg": {
+        "precision": 0.9996683152104238,
+        "recall": 0.9996682098765433,
+        "f1-score": 0.9996553828568653,
+        "support": 129600.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        31329,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        96180,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        859,
+        0,
+        0
+      ],
+      [
+        15,
+        22,
+        1,
+        209,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        980
+      ]
+    ],
+    "class_order": [
+      "bearing_wear",
+      "normal",
+      "overload",
+      "spike",
+      "unbalance"
+    ]
+  },
+  "train42_interpretation": "may overlap original training; descriptive replay, NOT holdout",
+  "seed44_test": {
+    "n_test": 129600,
+    "macro_f1": 0.8927321494928078,
+    "report": {
+      "bearing_wear": {
+        "precision": 0.9981835564053537,
+        "recall": 0.9993937846978496,
+        "f1-score": 0.9987883039443896,
+        "support": 31342.0
+      },
+      "normal": {
+        "precision": 0.9985775692007393,
+        "recall": 0.9999584117445234,
+        "f1-score": 0.9992675134419076,
+        "support": 96181.0
+      },
+      "overload": {
+        "precision": 0.9976525821596244,
+        "recall": 0.984936268829664,
+        "f1-score": 0.9912536443148688,
+        "support": 863.0
+      },
+      "spike": {
+        "precision": 1.0,
+        "recall": 0.31223628691983124,
+        "f1-score": 0.4758842443729904,
+        "support": 237.0
+      },
+      "unbalance": {
+        "precision": 0.996938775510204,
+        "recall": 1.0,
+        "f1-score": 0.9984670413898825,
+        "support": 977.0
+      },
+      "accuracy": 0.9984645061728395,
+      "macro avg": {
+        "precision": 0.9982704966551843,
+        "recall": 0.8593049504383737,
+        "f1-score": 0.8927321494928078,
+        "support": 129600.0
+      },
+      "weighted avg": {
+        "precision": 0.9984663701406645,
+        "recall": 0.9984645061728395,
+        "f1-score": 0.9981351118285433,
+        "support": 129600.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        31323,
+        19,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        96177,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        10,
+        850,
+        0,
+        0
+      ],
+      [
+        50,
+        108,
+        2,
+        74,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        977
+      ]
+    ],
+    "class_order": [
+      "bearing_wear",
+      "normal",
+      "overload",
+      "spike",
+      "unbalance"
+    ]
+  },
+  "datasets": {
+    "train": {
+      "path": "ml/data/synthetic/serving_evaluation/train_seed42.csv",
+      "sha256": "20d54df8fe8e502f2db62e6bb718fbb823baae22352466b6e79bdd5ff23e395e",
+      "rows": 129600,
+      "seed": 42,
+      "start": "2025-01-01T00:00:00+00:00",
+      "end": "2025-03-31T23:59:00+00:00",
+      "class_counts": {
+        "normal": 96181,
+        "bearing_wear": 31329,
+        "unbalance": 980,
+        "overload": 862,
+        "spike": 248
+      }
+    },
+    "calibration": {
+      "path": "ml/data/synthetic/serving_evaluation/calibration_seed43.csv",
+      "sha256": "b04161cfdd9031b63f6b54cecfbddc3fc0155b156faca4e71b3a0b1ab07de7ec",
+      "rows": 129600,
+      "seed": 43,
+      "start": "2025-05-01T00:00:00+00:00",
+      "end": "2025-07-29T23:59:00+00:00",
+      "class_counts": {
+        "normal": 96183,
+        "bearing_wear": 31335,
+        "unbalance": 976,
+        "overload": 863,
+        "spike": 243
+      }
+    },
+    "test": {
+      "path": "ml/data/synthetic/serving_evaluation/test_seed44.csv",
+      "sha256": "bd46e308d982149bbd7a0394603a2ed910060382b48f00382d8fe78dc8956c46",
+      "rows": 129600,
+      "seed": 44,
+      "start": "2025-09-01T00:00:00+00:00",
+      "end": "2025-11-29T23:59:00+00:00",
+      "class_counts": {
+        "normal": 96181,
+        "bearing_wear": 31342,
+        "unbalance": 977,
+        "overload": 863,
+        "spike": 237
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.11",
+    "sklearn": "1.8.0",
+    "numpy": "2.2.3",
+    "pandas": "2.2.3"
+  },
+  "limitation": "Original artifact training provenance unavailable; seed42 replay is not holdout. Original artifact replaced after calibration gate."
+}

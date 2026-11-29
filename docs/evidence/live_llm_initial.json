@@ -1,0 +1,91 @@
+{
+  "executed_at": "2026-11-20T01:46:59.371924+00:00",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "environment": "Real provider + local production RagService/retrieval; supplied operational context is simulated; no live sensors",
+  "api_generation_validated": true,
+  "results": [
+    {
+      "name": "technical",
+      "question": "Posso misturar graxas de bases incompatíveis? Explique usando as fontes e indique quem deve validar a intervenção.",
+      "asset_tag": "MTR-F01",
+      "context": null,
+      "elapsed_seconds": 4.479,
+      "output": {
+        "answer": "Não, não é recomendado misturar graxas de bases incompatíveis. Essa prática pode levar à liquefação da graxa, que por sua vez compromete a capacidade de lubrificação e pode causar falhas nos rolamentos. É fundamental seguir o tipo de graxa especificado pelo fabricante e respeitar os intervalos e a quantidade de relubrificação, conforme indicado na documentação.\n\nCom base na documentação disponível:\n- O documento \"Plano de Manutenção - Motores Elétricos Industriais\" menciona: \"Nao misturar graxas de bases incompativeis\" e que \"a maioria das falhas de rolamento tem origem em lubrificacao inadequada.\"\n- O \"Guia Detalhado - Rolamentos e Lubrificação\" também reforça a necessidade de \"não misturar graxas de bases incompativeis\", pois isso pode levar à perda de capacidade de lubrificação.\n\nPara validar qualquer intervenção de manutenção, é essencial que um profissional qualificado da equipe faça esta verificação e tome as decisões necessárias.",
+        "mode": "openai",
+        "sources": [
+          {
+            "document_id": "plano-manutencao",
+            "document_title": "Plano de Manutencao - Motores Eletricos Industriais",
+            "snippet": "## Lubrificacao - Seguir o intervalo e o tipo de graxa recomendados pelo fabricante. - Nao misturar graxas de bases incompativeis. - Excesso de graxa eleva a temperatura do mancal; aplicar a quantidade correta. A maioria...",
+            "score": 0.2483
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "## Lubrificacao correta - Usar o **tipo de graxa** especificado pelo fabricante (em geral base de litio ou poliureia). **Nao misturar** graxas de bases incompativeis - a mistura pode liquefazer e perder a capacidade de l...",
+            "score": 0.2092
+          },
+          {
+            "document_id": "diagnostico-eletrico-mcsa",
+            "document_title": "Diagnostico Eletrico e Analise da Corrente (MCSA)",
+            "snippet": "## Desequilibrio e subtensao de fases - A tensao deve ficar em 220 V +/- 10% (198 V a 242 V) e **equilibrada** entre as tres fases. Um pequeno **desequilibrio de tensao** gera um desequilibrio de corrente varias vezes ma...",
+            "score": 0.207
+          }
+        ],
+        "asset_tag": "MTR-F01",
+        "used_asset_context": false
+      }
+    },
+    {
+      "name": "operation_documents",
+      "question": "O que causa desgaste de rolamento? Relacione com o contexto fornecido sem confirmar defeito real.",
+      "asset_tag": "MTR-001",
+      "context": "DADOS EXCLUSIVAMENTE SIMULADOS PARA TESTE. MTR-001: velocidade RMS 6,9 mm/s, temperatura 55,2 °C. Classificador demonstrativo: bearing_wear, confiança 0,869; baseline e autoencoder indisponíveis. Não existem laudo, inspeção ou manutenção confirmada. Não são medições atuais da Forzy.",
+      "elapsed_seconds": 3.274,
+      "output": {
+        "answer": "O desgaste de rolamento pode ser causado por várias razões, que estão descritas no guia de diagnóstico de falhas comuns em motores elétricos. As causas prováveis incluem:\n\n1. **Lubrificação inadequada** ou contaminação do lubrificante: Isso pode levar ao aumento do atrito e ao desgaste precoce dos rolamentos.\n  \n2. **Fim da vida útil do rolamento**: Com o tempo, os rolamentos podem se desgastar e perder sua eficácia, principalmente se houver **cargas axiais excessivas** aplicadas.\n\n3. **Corrente elétrica de eixo**: Descargas elétricas que passam pelo rolamento, conhecidas como correntes de eixo, podem provocar marcas (fluting) nas pistas dos rolamentos, acelerando seu desgaste.\n\nÉ importante ressaltar que, atualmente, há uma leitura de velocidade RMS de 6,9 mm/s e temperatura do mancal de 55,2 °C, que estão próximas do limite de alerta para desgaste de rolamentos. Para um diagnóstico preciso, recomenda-se uma inspeção humana e análise detalhada.",
+        "mode": "openai",
+        "sources": [
+          {
+            "document_id": "troubleshooting-falhas",
+            "document_title": "Troubleshooting - Falhas Comuns em Motores Eletricos",
+            "snippet": "# Troubleshooting - Falhas Comuns em Motores Eletricos Guia de diagnostico das falhas mais frequentes em motores de inducao, com sintomas observaveis na telemetria do Predicta e acoes recomendadas. ## Desgaste de rolamen...",
+            "score": 0.301
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "## Estagios da degradacao 1. **Incipiente**: micro-defeito; energia so em altas frequencias (envelope). 2. **Intermediario**: aceleracao RMS sobe de forma consistente; ruido audivel. 3. **Avancado**: velocidade RMS cresc...",
+            "score": 0.211
+          },
+          {
+            "document_id": "plano-manutencao",
+            "document_title": "Plano de Manutencao - Motores Eletricos Industriais",
+            "snippet": "# Plano de Manutencao - Motores Eletricos Industriais ## Estrategia de manutencao O Predicta apoia a transicao de uma manutencao corretiva ou baseada em calendario para uma manutencao **preditiva**, orientada pela condic...",
+            "score": 0.2002
+          }
+        ],
+        "asset_tag": "MTR-001",
+        "used_asset_context": true
+      }
+    },
+    {
+      "name": "insufficient",
+      "question": "Qual a pressão de operação do óleo hidráulico da prensa?",
+      "asset_tag": null,
+      "context": null,
+      "elapsed_seconds": 0.001,
+      "output": {
+        "answer": "Não encontrei informação suficiente na base de conhecimento. Não há trecho diretamente relacionado à sua pergunta. Tente reformular com termos mais específicos (ex.: vibração, rolamento, sobrecarga, temperatura).\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [],
+        "asset_tag": null,
+        "used_asset_context": false
+      }
+    }
+  ],
+  "service_sha256": "498263ce73c11b63769eeda1adb978c22a6dc94f5a7fe61b95cb0a4e958562bb",
+  "limitations": "Three cases; no population-level hallucination estimate, no field validation; provider billing usage not returned by this client"
+}

@@ -1,0 +1,533 @@
+{
+  "timestamp": "2026-11-20T01:57:00.783931+00:00",
+  "project": "predicta-validation",
+  "storage": "PostgreSQL16 + TimescaleDB16; new project volumes",
+  "checks": [
+    {
+      "name": "liveness",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "status": "ok",
+        "project": "Predicta",
+        "environment": "development",
+        "version": "0.4.0"
+      }
+    },
+    {
+      "name": "database readiness",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "ready": true,
+        "checks": {
+          "catalog": "ok",
+          "timeseries": "ok"
+        }
+      }
+    },
+    {
+      "name": "anonymous users rejected by role guard",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "response": {
+        "detail": "Acesso negado: requer o papel 'admin' ou superior."
+      }
+    },
+    {
+      "name": "anonymous ML rejected",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "response": {
+        "detail": "Esta operacao exige uma sessao. Faca login."
+      }
+    },
+    {
+      "name": "admin database login",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "token_type": "bearer",
+        "username": "admin",
+        "role": "admin"
+      }
+    },
+    {
+      "name": "viewer database login",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "token_type": "bearer",
+        "username": "viewer",
+        "role": "viewer"
+      }
+    },
+    {
+      "name": "viewer users denied",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "response": {
+        "detail": "Acesso negado: requer o papel 'admin' ou superior."
+      }
+    },
+    {
+      "name": "seed users",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": [
+        {
+          "id": "7cae3f54-1ef8-43c5-8576-4bcbf1b4e07d",
+          "username": "admin",
+          "role": "admin",
+          "full_name": "Administrador do Sistema",
+          "is_active": true,
+          "created_at": "2026-11-20T01:55:46.792021Z"
+        },
+        {
+          "id": "71c05ca2-fe96-4c89-8bf6-c2de7e76167f",
+          "username": "auditor",
+          "role": "auditor",
+          "full_name": "Auditor de Seguranca",
+          "is_active": true,
+          "created_at": "2026-11-20T01:55:46.946020Z"
+        },
+        {
+          "id": "56004bd2-1a64-447a-8833-64c1f9dfbb93",
+          "username": "gestor",
+          "role": "engineer",
+          "full_name": "Gestor de Planta",
+          "is_active": true,
+          "created_at": "2026-11-20T01:55:46.837543Z"
+        },
+        {
+          "id": "3ace3f7a-8071-4429-9c9a-0eaf177d9f1b",
+          "username": "operador",
+          "role": "operator",
+          "full_name": "Tecnico de Operacao",
+          "is_active": true,
+          "created_at": "2026-11-20T01:55:46.887754Z"
+        },
+        {
+          "id": "6dce2723-8b05-46f7-abbd-a6248976cc9d",
+          "username": "viewer",
+          "role": "viewer",
+          "full_name": "Visualizador",
+          "is_active": true,
+          "created_at": "2026-11-20T01:55:47.000121Z"
+        }
+      ]
+    },
+    {
+      "name": "seed asset",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "asset_type": "mancal",
+        "name": "Bancada de teste — mancal lado bomba",
+        "parent_tag": "MTR-F00",
+        "manufacturer": "Forzy",
+        "model": "Bancada bomba de teste R11.06-2130-B01A",
+        "serial_number": null,
+        "power_kw": null,
+        "voltage_v": 220.0,
+        "nominal_current_a": null,
+        "nominal_rpm": null,
+        "connection_type": null,
+        "insulation_class": null,
+        "ip_rating": null,
+        "weight_kg": null,
+        "manufacture_date": null,
+        "plant_id": "46b27eba-cba8-413e-aeee-8181ffca01c0",
+        "area_id": "e80e9ff1-a26b-4204-8027-c0b44989061a",
+        "position_x": 0.32,
+        "position_y": 0.68,
+        "datasheet_url": null,
+        "status": "ok",
+        "data_origin": "importacao",
+        "registration_photo_at": null,
+        "ocr_engine_version": null,
+        "ocr_confidence": null,
+        "validated_by": null,
+        "validated_at": null,
+        "image_source": null,
+        "visual_condition": null,
+        "vib_warning": 6.38,
+        "vib_critical": 6.92,
+        "temp_warning": 34.0,
+        "temp_critical": 41.0,
+        "id": "2ab6a5cd-8a00-4bf2-a3e2-500ddd4df2e3",
+        "tag": "MTR-F01",
+        "created_at": "2026-11-20T01:55:46.736231Z",
+        "updated_at": "2026-11-20T01:56:56.502517Z"
+      }
+    },
+    {
+      "name": "real historical latest",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "asset_tag": "MTR-F01",
+        "readings": [
+          {
+            "variable": "Temperatura",
+            "value": 32.0,
+            "unit": "C",
+            "quality": 0,
+            "time": "2026-05-19T18:43:14.082000Z"
+          },
+          {
+            "variable": "Vibracao_Aceleracao_RMS",
+            "value": 0.0,
+            "unit": "g",
+            "quality": 0,
+            "time": "2026-05-19T18:43:14.082000Z"
+          },
+          {
+            "variable": "Vibracao_Velocidade_RMS",
+            "value": 0.03,
+            "unit": "mm/s",
+            "quality": 0,
+            "time": "2026-05-19T18:43:14.082000Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "simulated OPC-UA live latest",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "asset_tag": "MTR-001",
+        "readings": [
+          {
+            "variable": "Corrente",
+            "value": 20.103,
+            "unit": "A",
+            "quality": 0,
+            "time": "2026-11-20T01:56:58.482719Z"
+          },
+          {
+            "variable": "Rotacao",
+            "value": 1754.75,
+            "unit": "RPM",
+            "quality": 0,
+            "time": "2026-11-20T01:56:58.482853Z"
+          },
+          {
+            "variable": "Temperatura",
+            "value": 47.014,
+            "unit": "C",
+            "quality": 0,
+            "time": "2026-11-20T01:56:58.482789Z"
+          },
+          {
+            "variable": "Tensao",
+            "value": 219.176,
+            "unit": "V",
+            "quality": 0,
+            "time": "2026-11-20T01:56:58.482546Z"
+          },
+          {
+            "variable": "Vibracao_Aceleracao_RMS",
+            "value": 0.2219,
+            "unit": "g",
+            "quality": 0,
+            "time": "2026-11-20T01:56:57.481916Z"
+          },
+          {
+            "variable": "Vibracao_Velocidade_RMS",
+            "value": 1.7148,
+            "unit": "mm/s",
+            "quality": 0,
+            "time": "2026-11-20T01:56:58.482909Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ML model status",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "ready": true,
+        "model_version": "v20260827043722",
+        "trained_at": "2026-08-27T04:37:22.453797Z",
+        "n_samples": 7183
+      }
+    },
+    {
+      "name": "ML imported historical prediction",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "ready": true,
+        "available": false,
+        "asset_tag": "MTR-F01",
+        "score": null,
+        "decision": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "ML missing normal attestation rejected",
+      "status": 422,
+      "expected": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "normal_start"
+            ],
+            "msg": "Field required",
+            "input": {
+              "asset_tag": "MTR-F01"
+            }
+          },
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "normal_end"
+            ],
+            "msg": "Field required",
+            "input": {
+              "asset_tag": "MTR-F01"
+            }
+          },
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "confirmed_normal"
+            ],
+            "msg": "Field required",
+            "input": {
+              "asset_tag": "MTR-F01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RAG grounded offline",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "answer": "Com base na documentação técnica do Predicta:\n\n[Troubleshooting - Falhas Comuns em Motores Eletricos]\n# Troubleshooting - Falhas Comuns em Motores Eletricos Guia de diagnostico das falhas mais frequentes em motores de inducao, com sintomas observaveis na telemetria do Predicta e acoes recomendadas. ## Desgaste de rolamento (bearing wear) **Sintomas** - Aumento gradual da vibracao, mais acentuado na aceleracao RMS. - Elevacao da temperatura da carcaca proxima ao mancal. - Ruido de rolamento (zumbido ou estalido) que piora com o tempo. **Causas provaveis** - Lubrificacao inadequada ou contaminacao do lubrificante. - Fim da vida util do rolamento; cargas axiais excessivas. - Corrente eletrica de...\n\n[Rolamentos e Lubrificacao - Guia Detalhado]\n# Rolamentos e Lubrificacao - Guia Detalhado Aprofunda o tema dos rolamentos, principal origem de falha mecanica em motores de inducao. Complementa o \"Plano de Manutencao\" e o \"Troubleshooting - Falhas Comuns\". ## Por que o rolamento e critico A maioria das falhas mecanicas de motores comeca no rolamento. A degradacao costuma ser gradual e **detectavel com antecedencia** pela vibracao - por isso e o alvo principal da manutencao preditiva. ## Lubrificacao correta\n\nContexto do ativo:\nAtivo: MTR-F01\nÚltimas leituras registradas (conferir horário de coleta): Temperatura=32.0 C (coleta: 2026-05-19T18:43:14.082000+00:00); Vibracao_Aceleracao_RMS=0.0 g (coleta: 2026-05-19T18:43:14.082000+00:00); Vibracao_Velocidade_RMS=0.03 mm/s (coleta: 2026-05-19T18:43:14.082000+00:00)\nAlertas ativos: nenhum\nBaseline: {\"ready\":true,\"available\":false,\"asset_tag\":\"MTR-F01\",\"score\":null,\"decision\":null,\"model_version\":null}\nAnomalia: {\"ready\":true,\"available\":false,\"asset_tag\":\"MTR-F01\",\"reconstruction_error\":null,\"threshold\":null,\"is_anomaly\":null,\"model_version\":null}\nClassificador de falhas: {\"ready\":true,\"available\":false,\"asset_tag\":\"MTR-F01\",\"fault\":null,\"confidence\":null,\"simulated\":true,\"note\":\"Classificacao de falha (simulada) so no ativo de demonstracao.\"}\nRUL: Historico insuficiente para estimar o RUL.\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [
+          {
+            "document_id": "troubleshooting-falhas",
+            "document_title": "Troubleshooting - Falhas Comuns em Motores Eletricos",
+            "snippet": "# Troubleshooting - Falhas Comuns em Motores Eletricos Guia de diagnostico das falhas mais frequentes em motores de inducao, com sintomas observaveis na telemetria do Predicta e acoes recomendadas. ## Desgaste de rolamen...",
+            "score": 0.3016
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "# Rolamentos e Lubrificacao - Guia Detalhado Aprofunda o tema dos rolamentos, principal origem de falha mecanica em motores de inducao. Complementa o \"Plano de Manutencao\" e o \"Troubleshooting - Falhas Comuns\". ## Por qu...",
+            "score": 0.2426
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "## Boas praticas de troca - Usar ferramenta de extracao/montagem adequada; nunca golpear o rolamento. - Aquecer o rolamento (indutor) para montagem por interferencia, sem exceder a temperatura recomendada. - Registrar na...",
+            "score": 0.21
+          }
+        ],
+        "asset_tag": "MTR-F01",
+        "used_asset_context": true
+      }
+    },
+    {
+      "name": "RAG unknown abstention",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "answer": "Não encontrei informação suficiente na base de conhecimento. Não há trecho diretamente relacionado à sua pergunta. Tente reformular com termos mais específicos (ex.: vibração, rolamento, sobrecarga, temperatura).\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [],
+        "asset_tag": null,
+        "used_asset_context": false
+      }
+    }
+  ],
+  "llm": "offline; OpenAI and Anthropic keys explicitly empty",
+  "previous_attempts": [
+    {
+      "timestamp": "2026-11-20T01:42:08.011488+00:00",
+      "project": "predicta-validation",
+      "runtime_validated": false,
+      "result": "blocked_before_container_start",
+      "attempted": [
+        "Started Docker Desktop hidden successfully",
+        "Verified Docker Server29.1.3 and WSL2 engine",
+        "Generated private secrets using bootstrap_env into ignored tmp/stack-validation",
+        "Resolved isolated Compose configuration with project-specific volumes and loopback ports",
+        "Built backend and OPC-UA images from clean Linux bases",
+        "Frontend npm ci installed503 packages; image unpack stalled",
+        "Attempted readiness polling; no API became available"
+      ],
+      "blockers": [
+        {
+          "kind": "disk_full",
+          "evidence": "npm ENOSPC; Get-PSDrive C Free=0 bytes",
+          "observed_used_bytes": 999138783232
+        },
+        {
+          "kind": "docker_engine_unavailable",
+          "evidence": "docker system df: Docker Desktop is unable to start"
+        }
+      ],
+      "recovery": {
+        "stopped": "Only this task build, fixture API/frontend, Docker Desktop started for task",
+        "removed": "Only generated frontend/.next (255626055 logical bytes)",
+        "free_bytes_after": 1165094912,
+        "preserved": "All Docker volumes/images and global npm cache"
+      },
+      "versions": {
+        "docker": "29.1.3",
+        "compose": "5.0.0-desktop.1",
+        "backend_built": {
+          "python": "3.11",
+          "scikit-learn": "1.8.0",
+          "pandas": "3.1.1",
+          "sqlalchemy": "2.1.9",
+          "fastapi": "0.115.14"
+        }
+      },
+      "digests": {
+        "python_base": "sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535",
+        "node_base": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+        "backend_built_manifest": "sha256:3a1e3e80ad83967e7d9d315752684c3b9f09ce21f1935c52736207ee7dea8192"
+      },
+      "not_exercised": [
+        "PostgreSQL/Timescale startup",
+        "Alembic migrations against Postgres",
+        "Seed/import on real DB",
+        "API readiness/RBAC/ML/RAG against real stack"
+      ],
+      "reproduction": [
+        "python tools/validate_stack_prepare.py",
+        "docker compose -f tmp/stack-validation/compose.json -p predicta-validation up -d --build",
+        "python tools/validate_stack_smoke.py"
+      ],
+      "ports": {
+        "api": 18000,
+        "frontend": 13001,
+        "postgres": 15432,
+        "timescale": 15434
+      },
+      "production_fix": "Compose backend now invokes sh start.sh for migrations + seed + history import before API"
+    }
+  ],
+  "semantic_checks": {
+    "rag_sources_present": true,
+    "rag_offline": true,
+    "unknown_has_no_sources": true
+  },
+  "docker": {
+    "exit_code": 0,
+    "output": "{\"Client\":{\"Version\":\"29.1.3\",\"ApiVersion\":\"1.52\",\"DefaultAPIVersion\":\"1.52\",\"GitCommit\":\"f52814d\",\"GoVersion\":\"go1.25.5\",\"Os\":\"windows\",\"Arch\":\"amd64\",\"BuildTime\":\"Fri Dec 12 14:51:52 2025\",\"Context\":\"desktop-linux\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Desktop 4.56.0 (214940)\"},\"Version\":\"29.1.3\",\"ApiVersion\":\"1.52\",\"MinAPIVersion\":\"1.44\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.1.3\",\"Details\":{\"ApiVersion\":\"1.52\",\"Arch\":\"amd64\",\"BuildTime\":\"Fri Dec 12 14:49:51 2025\",\"Experimental\":\"false\",\"GitCommit\":\"fbf3ed2\",\"GoVersion\":\"go1.25.5\",\"KernelVersion\":\"6.6.87.2-microsoft-standard-WSL2\",\"MinAPIVersion\":\"1.44\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v2.2.1\",\"Details\":{\"GitCommit\":\"dea7da592f5d1d2b7755e3a161be07f43fad8f75\"}},{\"Name\":\"runc\",\"Version\":\"1.3.4\",\"Details\":{\"GitCommit\":\"v1.3.4-0-gd6d73eb8\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"GitCommit\":\"fbf3ed2\",\"GoVersion\":\"go1.25.5\",\"KernelVersion\":\"6.6.87.2-microsoft-standard-WSL2\",\"BuildTime\":\"2025-12-12T14:49:51.000000000+00:00\"}}"
+  },
+  "containers": {
+    "exit_code": 0,
+    "output": "{\"Command\":\"\\\"sh start.sh\\\"\",\"CreatedAt\":\"2026-11-19 22:54:38 -0300 -03\",\"ExitCode\":1,\"Health\":\"\",\"ID\":\"44fb73653d49\",\"Image\":\"predicta-validation-backend\",\"Labels\":\"com.docker.compose.container-number=1,com.docker.compose.image=sha256:3a1e3e80ad83967e7d9d315752684c3b9f09ce21f1935c52736207ee7dea8192,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.version=5.0.0,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Source=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\rag,com.docker.compose.depends_on=,com.docker.compose.project=predicta-validation,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,desktop.docker.io/binds/0/Source=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\backend,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=127.0.0.1:18000,com.docker.compose.replace=backend-1,com.docker.compose.service=backend,desktop.docker.io/binds/0/Target=/app,desktop.docker.io/mounts/0/SourceKind=hostFile,com.docker.compose.config-hash=b2abc5ce3a2863fcb930b44ba672e859c095ba9e742defcba77acf0b9f318940,com.docker.compose.oneoff=False,desktop.docker.io/mounts/0/Target=/rag\",\"LocalVolumes\":\"0\",\"Mounts\":\"/run/desktop/m…,/run/desktop/m…\",\"Name\":\"predicta-validation-backend-1\",\"Names\":\"predicta-validation-backend-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"\",\"Project\":\"predicta-validation\",\"Publishers\":[],\"RunningFor\":\"2 minutes ago\",\"Service\":\"backend\",\"Size\":\"0B\",\"State\":\"exited\",\"Status\":\"Exited (1) 2 minutes ago\"}\n{\"Command\":\"\\\"dumb-init -- chroma…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":0,\"Health\":\"\",\"ID\":\"c612c84af713\",\"Image\":\"chromadb/chroma:latest\",\"Labels\":\"com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,desktop.docker.io/ports/8000/tcp=127.0.0.1:18001,com.docker.compose.config-hash=e0262027527fe023598361c57a0ef8f4590141b9462f1a4d729412cb8b72d3d4,com.docker.compose.container-number=1,com.docker.compose.image=sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6,com.docker.compose.project=predicta-validation,com.docker.compose.service=chromadb,com.docker.compose.version=5.0.0,desktop.docker.io/ports.scheme=v2\",\"LocalVolumes\":\"1\",\"Mounts\":\"predicta-valid…\",\"Name\":\"predicta-validation-chromadb-1\",\"Names\":\"predicta-validation-chromadb-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:18001-\\u003e8000/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8000,\"PublishedPort\":18001,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"chromadb\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes\"}\n{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:43 -0300 -03\",\"ExitCode\":0,\"Health\":\"\",\"ID\":\"a1c44ccf7c78\",\"Image\":\"predicta-validation-frontend\",\"Labels\":\"com.docker.compose.config-hash=f95d808e0faab1ae98894ced951efe72e6ddedf8c135172efc78efdfa5785515,com.docker.compose.container-number=1,com.docker.compose.image=sha256:dbd8d19ce4e52ec0672d22055338c2176c6d4a7f7be0054f853f4275d9d24c36,com.docker.compose.oneoff=False,com.docker.compose.project=predicta-validation,com.docker.compose.service=frontend,com.docker.compose.version=5.0.0,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:13001\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"predicta-validation-frontend-1\",\"Names\":\"predicta-validation-frontend-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"\",\"Project\":\"predicta-validation\",\"Publishers\":[],\"RunningFor\":\"3 minutes ago\",\"Service\":\"frontend\",\"Size\":\"0B\",\"State\":\"created\",\"Status\":\"Created\"}\n{\"Command\":\"\\\"/docker-entrypoint.…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":0,\"Health\":\"\",\"ID\":\"618322e07849\",\"Image\":\"eclipse-mosquitto:2\",\"Labels\":\"com.docker.compose.oneoff=False,com.docker.compose.project=predicta-validation,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,desktop.docker.io/mounts/0/SourceKind=hostFile,org.opencontainers.image.authors=Roger Light \\u003croger@atchoo.org\\u003e,org.opencontainers.image.description=Eclipse Mosquitto MQTT Broker,org.opencontainers.image.licenses=EPL-2.0 OR BSD-3-Clause,com.docker.compose.container-number=1,com.docker.compose.image=sha256:a908c65cc8e67ec9d292ef27c2c0360dbaaee7eb1b935cdd194e67697f15dea1,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,org.opencontainers.image.version=2.1.2,com.docker.compose.service=mosquitto,desktop.docker.io/mounts/0/Source=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\docker\\\\mosquitto.conf,desktop.docker.io/ports/1883/tcp=127.0.0.1:11883,org.opencontainers.image.source=https://github.com/eclipse-mosquitto/mosquitto,org.opencontainers.image.title=eclipse-mosquitto,org.opencontainers.image.url=https://mosquitto.org/,com.docker.compose.depends_on=,com.docker.compose.version=5.0.0,desktop.docker.io/mounts/0/Target=/mosquitto/config/mosquitto.conf,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.documentation=https://mosquitto.org/documentation/,com.docker.compose.config-hash=96a5d3e68fa5443157a00b8a93ac5af5bda23b74de62e5224404d07071935376\",\"LocalVolumes\":\"2\",\"Mounts\":\"1f49c7b390b582…,/run/desktop/m…,4cbe37a15de99a…\",\"Name\":\"predicta-validation-mosquitto-1\",\"Names\":\"predicta-validation-mosquitto-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:11883-\\u003e1883/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":1883,\"PublishedPort\":11883,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"mosquitto\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes\"}\n{\"Command\":\"\\\"python -u server.py\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":0,\"Health\":\"\",\"ID\":\"34c25f89919a\",\"Image\":\"predicta-validation-opcua-simulator\",\"Labels\":\"com.docker.compose.oneoff=False,com.docker.compose.project=predicta-validation,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.service=opcua-simulator,com.docker.compose.version=5.0.0,com.docker.compose.config-hash=221eb4fefdc6dc9ec794f1c348dd26808d7ec657a0f06b2e9f9b9af5219e492d,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:4669a09519acaa92ca8906f26432a620ba79ab7351afe85146c04dc0aab54faa,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/4840/tcp=127.0.0.1:14840\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"predicta-validation-opcua-simulator-1\",\"Names\":\"predicta-validation-opcua-simulator-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:14840-\\u003e4840/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":4840,\"PublishedPort\":14840,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"opcua-simulator\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes\"}\n{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":0,\"Health\":\"healthy\",\"ID\":\"e8715b0d3dcf\",\"Image\":\"postgres:16-alpine\",\"Labels\":\"com.docker.compose.version=5.0.0,desktop.docker.io/ports.scheme=v2,com.docker.compose.container-number=1,com.docker.compose.image=sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50,com.docker.compose.project=predicta-validation,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,desktop.docker.io/ports/5432/tcp=127.0.0.1:15432,com.docker.compose.config-hash=a3aafb6b71377617653e210ebbd4f6fff2d0d4045e6ab874129d2640a3f25f59,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.service=postgres\",\"LocalVolumes\":\"1\",\"Mounts\":\"predicta-valid…\",\"Name\":\"predicta-validation-postgres-1\",\"Names\":\"predicta-validation-postgres-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:15432-\\u003e5432/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":5432,\"PublishedPort\":15432,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"postgres\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes (healthy)\"}\n{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":0,\"Health\":\"healthy\",\"ID\":\"713aa8a3d77f\",\"Image\":\"redis:7-alpine\",\"Labels\":\"com.docker.compose.config-hash=54073de88461e59553ec4ab5a273844cc41ebc356b79c82c29bf8c416bcffb23,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=127.0.0.1:16379,com.docker.compose.container-number=1,com.docker.compose.image=sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99,com.docker.compose.project=predicta-validation,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.service=redis,com.docker.compose.version=5.0.0\",\"LocalVolumes\":\"1\",\"Mounts\":\"57d803bd8a7c3c…\",\"Name\":\"predicta-validation-redis-1\",\"Names\":\"predicta-validation-redis-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:16379-\\u003e6379/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":6379,\"PublishedPort\":16379,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"redis\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes (healthy)\"}\n{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":0,\"Health\":\"healthy\",\"ID\":\"5ab00aee7b87\",\"Image\":\"timescale/timescaledb:latest-pg16\",\"Labels\":\"com.docker.compose.depends_on=,com.docker.compose.image=sha256:51eb3bcdfc41f481c797026813d9d457fb5cbc8ea370a65640d8cda13a4040c1,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.version=5.0.0,desktop.docker.io/ports/5432/tcp=127.0.0.1:15434,com.docker.compose.project=predicta-validation,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.service=timescaledb,desktop.docker.io/ports.scheme=v2,maintainer=Timescale https://www.timescale.com,com.docker.compose.config-hash=23c8ee42ed2a9aa7e2899b5a842e8f32760adfa8a1864bf571c7736970f21a7e,com.docker.compose.container-number=1\",\"LocalVolumes\":\"1\",\"Mounts\":\"predicta-valid…\",\"Name\":\"predicta-validation-timescaledb-1\",\"Names\":\"predicta-validation-timescaledb-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:15434-\\u003e5432/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":5432,\"PublishedPort\":15434,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"timescaledb\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes (healthy)\"}"
+  },
+  "images": {
+    "exit_code": 0,
+    "output": "[{\"ID\":\"sha256:51eb3bcdfc41f481c797026813d9d457fb5cbc8ea370a65640d8cda13a4040c1\",\"ContainerName\":\"predicta-validation-timescaledb-1\",\"Repository\":\"timescale/timescaledb\",\"Tag\":\"latest-pg16\",\"Platform\":\"linux/amd64\",\"Size\":470100600,\"Created\":\"2026-05-12T14:11:20.243749648Z\",\"LastTagTime\":\"2026-05-17T03:12:32.334035509Z\"},{\"ID\":\"sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50\",\"ContainerName\":\"predicta-validation-postgres-1\",\"Repository\":\"postgres\",\"Tag\":\"16-alpine\",\"Platform\":\"linux/amd64\",\"Size\":109995527,\"Created\":\"2026-04-21T23:10:13.026446405Z\",\"LastTagTime\":\"2026-05-13T03:26:24.807190668Z\"},{\"ID\":\"sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99\",\"ContainerName\":\"predicta-validation-redis-1\",\"Repository\":\"redis\",\"Tag\":\"7-alpine\",\"Platform\":\"linux/amd64\",\"Size\":16275739,\"Created\":\"2026-05-07T17:34:49.043581139Z\",\"LastTagTime\":\"2026-05-13T03:26:16.65151671Z\"},{\"ID\":\"sha256:dbd8d19ce4e52ec0672d22055338c2176c6d4a7f7be0054f853f4275d9d24c36\",\"ContainerName\":\"predicta-validation-frontend-1\",\"Repository\":\"predicta-validation-frontend\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":443881550,\"Created\":\"2026-11-20T01:37:32.567648292Z\",\"LastTagTime\":\"2026-11-20T01:38:13.868379435Z\"},{\"ID\":\"sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6\",\"ContainerName\":\"predicta-validation-chromadb-1\",\"Repository\":\"chromadb/chroma\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":176177449,\"Created\":\"2026-05-05T01:49:45.652638163Z\",\"LastTagTime\":\"2026-05-17T03:12:26.821685282Z\"},{\"ID\":\"sha256:4669a09519acaa92ca8906f26432a620ba79ab7351afe85146c04dc0aab54faa\",\"ContainerName\":\"predicta-validation-opcua-simulator-1\",\"Repository\":\"predicta-validation-opcua-simulator\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":59627546,\"Created\":\"2026-11-20T01:36:03.592181336Z\",\"LastTagTime\":\"2026-11-20T01:36:06.146630755Z\"},{\"ID\":\"sha256:3a1e3e80ad83967e7d9d315752684c3b9f09ce21f1935c52736207ee7dea8192\",\"ContainerName\":\"predicta-validation-backend-1\",\"Repository\":\"predicta-validation-backend\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":244720499,\"Created\":\"2026-11-20T01:37:44.003954431Z\",\"LastTagTime\":\"2026-11-20T01:38:08.937080508Z\"},{\"ID\":\"sha256:a908c65cc8e67ec9d292ef27c2c0360dbaaee7eb1b935cdd194e67697f15dea1\",\"ContainerName\":\"predicta-validation-mosquitto-1\",\"Repository\":\"eclipse-mosquitto\",\"Tag\":\"2\",\"Platform\":\"linux/amd64\",\"Size\":10042047,\"Created\":\"2026-04-15T20:16:45.037603487Z\",\"LastTagTime\":\"2026-05-17T03:12:17.420332163Z\"}]"
+  },
+  "image_digests": [
+    {
+      "exit_code": 0,
+      "output": "\"sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6\" [\"chromadb/chroma:latest\"] [\"chromadb/chroma@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:3a1e3e80ad83967e7d9d315752684c3b9f09ce21f1935c52736207ee7dea8192\" [\"predicta-validation-backend:latest\"] [\"predicta-validation-backend@sha256:3a1e3e80ad83967e7d9d315752684c3b9f09ce21f1935c52736207ee7dea8192\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:4669a09519acaa92ca8906f26432a620ba79ab7351afe85146c04dc0aab54faa\" [\"predicta-validation-opcua-simulator:latest\"] [\"predicta-validation-opcua-simulator@sha256:4669a09519acaa92ca8906f26432a620ba79ab7351afe85146c04dc0aab54faa\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50\" [\"postgres:16-alpine\"] [\"postgres@sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:51eb3bcdfc41f481c797026813d9d457fb5cbc8ea370a65640d8cda13a4040c1\" [\"timescale/timescaledb:latest-pg16\"] [\"timescale/timescaledb@sha256:51eb3bcdfc41f481c797026813d9d457fb5cbc8ea370a65640d8cda13a4040c1\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99\" [\"redis:7-alpine\"] [\"redis@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:a908c65cc8e67ec9d292ef27c2c0360dbaaee7eb1b935cdd194e67697f15dea1\" [\"eclipse-mosquitto:2\"] [\"eclipse-mosquitto@sha256:a908c65cc8e67ec9d292ef27c2c0360dbaaee7eb1b935cdd194e67697f15dea1\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:dbd8d19ce4e52ec0672d22055338c2176c6d4a7f7be0054f853f4275d9d24c36\" [\"predicta-validation-frontend:latest\"] [\"predicta-validation-frontend@sha256:dbd8d19ce4e52ec0672d22055338c2176c6d4a7f7be0054f853f4275d9d24c36\"]"
+    }
+  ],
+  "migrations": {
+    "exit_code": 0,
+    "output": "0009_work_order_actions (head)\nINFO  [alembic.runtime.migration] Context impl PostgresqlImpl.\nINFO  [alembic.runtime.migration] Will assume transactional DDL."
+  },
+  "seed_idempotence": {
+    "exit_code": 0,
+    "output": "{\"timestamp\": \"2026-11-20T01:57:06.298426+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.seed\", \"message\": \"Ativo atualizado (ponto de medicao de MTR-F00): MTR-F01\"}\n{\"timestamp\": \"2026-11-20T01:57:06.299815+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.seed\", \"message\": \"Ativo atualizado (ponto de medicao de MTR-F00): MTR-F02\"}\n{\"timestamp\": \"2026-11-20T01:57:06.307312+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.seed\", \"message\": \"Seed concluido com sucesso.\"}"
+  },
+  "import_idempotence": {
+    "exit_code": 0,
+    "output": "Telemetria ja presente - importacao ignorada (idempotente)."
+  },
+  "python_packages": {
+    "exit_code": 0,
+    "output": "absl-py==2.3.1\naiofiles==24.1.0\naiohappyeyeballs==2.6.1\naiohttp==3.11.18\naiohttp-retry==2.9.1\naiosignal==1.3.2\naiosqlite==0.22.1\najsonrpc==1.2.0\nalembic==1.19.2\naltair==5.5.0\nannotated-doc==0.0.4\nannotated-types==0.7.0\nanthropic==1.2.0\nanyio==4.14.2\napache-tvm-ffi==0.1.9\nAPScheduler==3.11.2\nargon2-cffi==25.1.0\nargon2-cffi-bindings==25.1.0\narrow==1.3.0\nasttokens==3.0.0\nastunparse==1.6.3\nasync-lru==2.0.5\nasyncpg==0.31.0\nasyncua==1.1.8\nattrs==25.1.0\nbabel==2.17.0\nbackports.zstd==1.7.0\nbcrypt==5.0.0\nbeautifulsoup4==4.13.5\nbitarray==3.11.0\nbitstring==4.4.0\nbleach==6.2.0\nblinker==1.9.0\nbottle==0.13.4\nbranca==0.8.1\nbrotli==1.2.0\nbuild==1.5.0\ncachetools==5.5.2\ncertifi==2025.10.5\ncffi==2.0.0\ncharset-normalizer==3.4.1\nchromadb==1.5.9\nclick==8.1.8\ncloudpickle==3.1.2\ncolorama==0.4.6\ncomm==0.2.3\ncontourpy==1.3.3\ncoverage==7.17.3\ncryptography==50.0.1\ncycler==0.12.1\ndataclasses-json==0.6.7\ndateparser==1.2.2\ndebugpy==1.8.16\ndecorator==5.2.1\ndefusedxml==0.7.1\ndill==0.4.1\ndistro==1.9.0\ndnspython==2.7.0\ndocstring_parser==0.18.0\ndocutils==0.22\ndurationpy==0.10\neasyocr==1.7.2\necdsa==0.19.2\nemail-validator==2.3.0\nesptool==4.9.0\net_xmlfile==2.0.0\nexecuting==2.2.1\nezdxf==1.4.4\nfastapi==0.115.14\nfastapi-cli==0.0.8\nfastjsonschema==2.21.2\nfilelock==3.13.1\nfire==0.7.1\nFlask==2.0.1\nflask-cors==6.0.1\nflatbuffers==25.9.23\nfolium==0.20.0\nfonttools==4.59.2\n-e git+https://github.com/viniciusadrian1/predicta-forzy.git@2070be33dc513eff05897eff44c9cbe9716dc91d#egg=forzy_backend&subdirectory=backend\nfqdn==1.5.1\nfrozenlist==1.6.0\nfsspec==2024.6.1\ngast==0.6.0\ngeohash2==1.1\ngitdb==4.0.12\nGitPython==3.1.44\ngoogle-pasta==0.2.0\ngoogleapis-common-protos==1.75.0\ngreenlet==3.2.4\ngroq==1.2.0\ngrpcio==1.76.0\ngunicorn==21.2.0\nh11==0.16.0\nh5py==3.15.1\nhf-xet==1.4.2\nhttpcore==1.0.9\nhttpcore2==2.12.0\nhttptools==0.6.4\nhttpx==0.27.2\nhttpx-sse==0.4.1\nhttpx2==2.12.0\nhuggingface_hub==1.8.0\nibm-cloud-sdk-core==3.24.4\nibm-platform-services==0.75.0\nibm-quantum-schemas==0.7.20260419\nidna==3.19\nimageio==2.37.0\nimageio-ffmpeg==0.6.0\nimbalanced-learn==0.14.1\nimportlib_resources==7.1.0\ninflate64==1.0.4\niniconfig==2.3.0\nintelhex==2.3.0\nipykernel==6.30.1\nipython==9.5.0\nipython_pygments_lexers==1.1.1\nipywidgets==8.1.7\nisoduration==20.11.0\nitsdangerous==2.2.0\njedi==0.19.2\nJinja2==3.1.5\njiter==0.9.0\njoblib==1.5.2\njson5==0.12.1\njsonpatch==1.33\njsonpointer==3.0.0\njsonschema==4.23.0\njsonschema-specifications==2024.10.1\njupyter==1.1.1\njupyter-console==6.6.3\njupyter-events==0.12.0\njupyter-lsp==2.3.0\njupyter_client==8.6.3\njupyter_core==5.8.1\njupyter_server==2.17.0\njupyter_server_terminals==0.5.3\njupyterlab==4.4.7\njupyterlab_pygments==0.3.0\njupyterlab_server==2.27.3\njupyterlab_widgets==3.0.15\njupytext==1.19.3\nkaggle==2.1.2\nkagglesdk==0.1.23\nkeras==3.12.0\nkestrel==0.2.1\nkestrel-native==0.1.3\nkiwisolver==1.4.9\nkubernetes==36.0.0\nlangchain==0.3.27\nlangchain-community==0.3.29\nlangchain-core==0.3.76\nlangchain-text-splitters==0.3.11\nlangsmith==0.4.27\nlazy_loader==0.4\nlibclang==18.1.1\nllvmlite==0.45.1\nlxml==6.1.1\nm2cgen==0.10.0\nMako==1.4.1\nMarkdown==3.10\nmarkdown-it-py==3.0.0\nMarkupSafe==3.0.2\nmarshmallow==3.26.1\nmatplotlib==3.10.5\nmatplotlib-inline==0.1.7\nmdit-py-plugins==0.6.1\nmdurl==0.1.2\nmedmnist==3.0.2\nmistune==3.1.4\nml_dtypes==0.5.3\nmmh3==5.2.1\nmonai==1.5.2\nmoondream==1.1.0\nmpmath==1.3.0\nmultidict==6.4.3\nmultivolumefile==0.2.3\nmypy_extensions==1.1.0\nmysql-connector-python==9.4.0\nnamex==0.1.0\nnarwhals==1.28.0\nnbclient==0.10.2\nnbconvert==7.16.6\nnbformat==5.10.4\nnest-asyncio==1.6.0\nnetworkx==3.3\nninja==1.13.0\nnotebook==7.4.5\nnotebook_shim==0.2.4\nnumba==0.62.1\nnumpy==2.2.3\noauthlib==3.3.1\nolefile==0.47\nonnxruntime==1.26.0\nopenai==1.76.2\nopencv-python==4.12.0.88\nopencv-python-headless==5.0.0.93\nopenpyxl==3.1.5\nopentelemetry-api==1.42.1\nopentelemetry-exporter-otlp-proto-common==1.42.1\nopentelemetry-exporter-otlp-proto-grpc==1.42.1\nopentelemetry-proto==1.42.1\nopentelemetry-sdk==1.42.1\nopentelemetry-semantic-conventions==0.63b1\nopt_einsum==3.4.0\noptree==0.17.0\norjson==3.11.3\noutcome==1.3.0.post0\noverrides==7.7.0\npackaging==24.2\npaho-mqtt==2.1.0\npandas==2.2.3\npandocfilters==1.5.1\nparso==0.8.5\npdf2image==1.17.0\npdfminer.six==20251230\npdfplumber==0.11.9\npillow==12.3.0\nplatformdirs==4.4.0\nplatformio==6.2.0\nplotly==6.5.0\npluggy==1.6.0\npolyline==2.0.3\nprometheus-fastapi-instrumentator==7.1.0\nprometheus_client==0.22.1\nprompt_toolkit==3.0.52\npropcache==0.3.1\nprotobuf==5.28.3\npsutil==7.0.0\npure_eval==0.2.3\npy7zr==1.1.3\npyarrow==19.0.1\nPyAudio==0.2.14\npybase64==1.4.3\npybcj==1.0.8\npyclipper==1.4.0\npycparser==2.22\npycryptodome==3.23.0\npycryptodomex==3.24.0\npydantic==2.13.4\npydantic-settings==2.10.1\npydantic_core==2.46.4\npydeck==0.9.1\npydicom==3.0.1\npydub==0.25.1\npyelftools==0.33\npygame==2.6.1\nPygments==2.19.1\nPyJWT==2.13.0\npylatexenc==2.10\nPyMuPDF==1.27.2.3\npyngrok==7.2.5\npyOpenSSL==26.4.0\npyparsing==3.2.3\npypdf==6.12.1\npypdfium2==5.9.0\nPyPika==0.51.1\npyppmd==1.3.1\npyproject_hooks==1.2.0\npyserial==3.5\nPySocks==1.7.1\npyspnego==0.12.1\npytesseract==0.3.13\npytest==9.0.3\npytest-asyncio==1.4.0\npytest-cov==7.1.0\npython-bidi==0.6.11\npython-dateutil==2.9.0.post0\npython-docx==1.2.0\npython-dotenv==1.0.0\npython-json-logger==3.3.0\npython-multipart==0.0.32\npython-pptx==1.0.2\npython-slugify==8.0.4\npytz==2025.1\npywin32==311\npywinpty==3.0.0\nPyYAML==6.0.2\npyzmq==27.0.2\nqiskit==1.4.5\nqiskit-aer==0.17.2\nqiskit-ibm-runtime==0.39.0\nqiskit-machine-learning==0.8.4\nqrcode==8.2\nreedsolo==1.7.0\nreferencing==0.36.2\nregex==2026.5.9\nreportlab==4.5.1\nrequests==2.34.2\nrequests-oauthlib==2.0.0\nrequests-toolbelt==1.0.0\nrequests_ntlm==1.3.0\nrfc3339-validator==0.1.4\nrfc3986-validator==0.1.1\nrich==13.9.4\nrich-toolkit==0.15.0\nrpds-py==0.23.1\nrustworkx==0.17.1\nsafetensors==0.7.0\nsamplomatic==0.19.0\nschedule==1.2.2\nscikit-image==0.25.2\nscikit-learn==1.8.0\nscipy==1.15.3\nseaborn==0.13.2\nselenium==4.38.0\nsemantic-version==2.10.0\nSend2Trash==1.8.3\nsentence-transformers==5.5.1\nsetuptools==80.9.0\nshap==0.50.0\nshapely==2.1.2\nshellingham==1.5.4\nsix==1.17.0\nsklearn-compat==0.1.5\nslicer==0.0.8\nsmmap==5.0.2\nsniffio==1.3.1\nsortedcontainers==2.4.0\nsoundfile==0.13.1\nsoupsieve==2.8\nSQLAlchemy==2.0.43\nsspilib==0.5.0\nstack-data==0.6.3\nstarlette==0.46.2\nstevedore==5.8.0\nstreamlit==1.42.2\nstreamlit-folium==0.25.1\nsymengine==0.13.0\nsympy==1.13.3\ntabulate==0.10.0\ntenacity==9.0.0\ntensorboard==2.20.0\ntensorboard-data-server==0.7.2\ntensorflow==2.20.0\ntermcolor==3.1.0\nterminado==0.18.1\ntext-unidecode==1.3\ntexttable==1.7.0\nthreadpoolctl==3.6.0\ntibs==0.5.7\ntifffile==2025.10.4\ntiktoken==0.13.0\ntinycss2==1.4.0\ntokenizers==0.22.2\ntoml==0.10.2\ntorch==2.7.1+cu118\ntorch_c_dlpack_ext==0.1.5\ntorchaudio==2.7.1\ntorchvision==0.22.1+cu118\ntornado==6.4.2\ntqdm==4.67.1\ntraitlets==5.14.3\ntransformers==5.9.0\ntrio==0.32.0\ntrio-websocket==0.12.2\ntruststore==0.10.4\ntwilio==9.5.2\ntyper==0.16.1\ntypes-python-dateutil==2.9.0.20250822\ntyping-inspect==0.9.0\ntyping-inspection==0.4.2\ntyping_extensions==4.15.0\ntzdata==2025.1\ntzlocal==5.3.1\nujson==5.11.0\nuri-template==1.3.0\nurllib3==2.5.0\nuv==0.12.8\nuvicorn==0.48.0\nwatchdog==6.0.0\nwatchfiles==1.1.0\nwcwidth==0.2.13\nwebcolors==24.11.1\nwebdriver-manager==4.0.2\nwebencodings==0.5.1\nwebsocket-client==1.8.0\nwebsockets==15.0.1\nWerkzeug==2.3.7\nwheel==0.45.1\nwidgetsnbextension==4.0.14\nwrapt==2.0.1\nwsproto==1.2.0\nxgboost==3.2.0\nxlrd==1.2.0\nxlsxwriter==3.2.9\nxyzservices==2025.4.0\nyarl==1.20.0\nzstandard==0.24.0"
+  },
+  "node_version": {
+    "exit_code": 1,
+    "output": "service \"frontend\" is not running"
+  },
+  "timescale": {
+    "exit_code": 0,
+    "output": "plpgsql|1.0\ntimescaledb|2.27.0\nMTR-001|412|2026-11-20 01:55:52.274947+00|2026-11-20 01:56:58.482909+00\nMTR-F01|21549|2026-05-19 14:46:10.921+00|2026-05-19 18:43:14.082+00\nMTR-F02|21549|2026-05-19 14:46:10.921+00|2026-05-19 18:43:14.082+00\ntelemetry_raw\ntelemetry_processed"
+  },
+  "catalog": {
+    "exit_code": 0,
+    "output": "PostgreSQL 16.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit\n4\n5"
+  },
+  "backend_logs": {
+    "exit_code": 0,
+    "output": "backend-1  | banco ok: postgres:5432\nbackend-1  | banco ok: timescaledb:5432\nbackend-1  | Traceback (most recent call last):\nbackend-1  |   File \"<frozen runpy>\", line 198, in _run_module_as_main\nbackend-1  |   File \"<frozen runpy>\", line 88, in _run_code\nbackend-1  |   File \"/app/app/scripts/seed.py\", line 15, in <module>\nbackend-1  |     from sqlalchemy import select\nbackend-1  | ImportError: cannot import name 'select' from 'sqlalchemy' (/usr/local/lib/python3.11/site-packages/sqlalchemy/__init__.py)"
+  },
+  "api_runtime": "Final source on host .venv with unmodified application lifespan against real Docker PostgreSQL/TimescaleDB",
+  "distributable_image_validated": false,
+  "image_blocker": "Initial ENOSPC build produced zero-byte start.sh and unusable sqlalchemy; readonly source mount did not repair packages",
+  "passed": true,
+  "runtime_validated": true,
+  "result": "host_api_real_databases_passed_container_image_not_validated",
+  "timestamp_caveat": "CSV timestamps have no explicit timezone. Host America/Sao_Paulo interpretation was converted to UTC (+3h); original acquisition timezone is not independently confirmed.",
+  "ml_caveat": "MTR-F01 serving bundle loaded (ready true), but historical May readings fall outside current30min window; available false is expected and is not a successful numerical inference."
+}

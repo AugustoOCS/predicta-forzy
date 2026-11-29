@@ -1,0 +1,45 @@
+
+> forzy-frontend@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 8.3s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/17) ...
+   Generating static pages (4/17) 
+   Generating static pages (8/17) 
+   Generating static pages (12/17) 
+ ✓ Generating static pages (17/17)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      131 B         103 kB
+├ ○ /_not-found                            995 B         104 kB
+├ ○ /admin/audit                         2.84 kB         132 kB
+├ ○ /admin/governance                    4.27 kB         133 kB
+├ ○ /admin/users                         2.36 kB         131 kB
+├ ○ /alerts                              2.88 kB         136 kB
+├ ƒ /asset/[tag]                          120 kB         249 kB
+├ ○ /assets                              6.09 kB         135 kB
+├ ○ /chat                                  131 B         103 kB
+├ ○ /dashboard                             131 B         103 kB
+├ ○ /icon.svg                                0 B            0 B
+├ ○ /login                               37.9 kB         149 kB
+├ ○ /models                              5.21 kB         134 kB
+├ ○ /overview                            3.56 kB         136 kB
+├ ƒ /plant/[plantId]                     3.41 kB         132 kB
+├ ○ /register                            2.97 kB         132 kB
+└ ○ /volt                                5.76 kB         135 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-d1a5c4d6b601e986.js       46.3 kB
+  ├ chunks/4bd1b696-409494caf8c83275.js  54.2 kB
+  └ other shared chunks (total)           2.2 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

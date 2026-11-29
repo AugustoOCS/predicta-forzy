@@ -1,0 +1,98 @@
+{
+  "executed_at": "2026-11-20T01:47:51.134971+00:00",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "environment": "Real provider + local production RagService/retrieval; supplied operational context is simulated; no live sensors",
+  "api_generation_validated": true,
+  "results": [
+    {
+      "name": "technical",
+      "question": "Posso misturar graxas de bases incompatíveis? Explique usando as fontes e indique quem deve validar a intervenção.",
+      "asset_tag": "MTR-F01",
+      "context": null,
+      "elapsed_seconds": 2.571,
+      "output": {
+        "answer": "Não, não é recomendável misturar graxas de bases incompatíveis. Conforme orientação do documento \"Plano de Manutenção - Motores Elétricos Industriais\", a mistura de graxas pode resultar em problemas, pois pode liquefazer e perder a capacidade de lubrificação. Além disso, a documentação do \"Guia Detalhado\" reforça que a mistura pode ser prejudicial à lubrificação dos rolamentos, sendo fundamental usar o tipo de graxa especificado pelo fabricante e aplicar a quantidade correta para evitar o aumento da temperatura do mancal.\n\nA validação da intervenção deve ser realizada por um técnico de manutenção qualificado, que poderá avaliar a situação específica e assegurar que as recomendações sejam seguidas corretamente.",
+        "mode": "openai",
+        "sources": [
+          {
+            "document_id": "plano-manutencao",
+            "document_title": "Plano de Manutencao - Motores Eletricos Industriais",
+            "snippet": "## Lubrificacao - Seguir o intervalo e o tipo de graxa recomendados pelo fabricante. - Nao misturar graxas de bases incompativeis. - Excesso de graxa eleva a temperatura do mancal; aplicar a quantidade correta. A maioria...",
+            "score": 0.2483
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "## Lubrificacao correta - Usar o **tipo de graxa** especificado pelo fabricante (em geral base de litio ou poliureia). **Nao misturar** graxas de bases incompativeis - a mistura pode liquefazer e perder a capacidade de l...",
+            "score": 0.2092
+          },
+          {
+            "document_id": "diagnostico-eletrico-mcsa",
+            "document_title": "Diagnostico Eletrico e Analise da Corrente (MCSA)",
+            "snippet": "## Desequilibrio e subtensao de fases - A tensao deve ficar em 220 V +/- 10% (198 V a 242 V) e **equilibrada** entre as tres fases. Um pequeno **desequilibrio de tensao** gera um desequilibrio de corrente varias vezes ma...",
+            "score": 0.207
+          }
+        ],
+        "asset_tag": "MTR-F01",
+        "used_asset_context": false
+      }
+    },
+    {
+      "name": "operation_documents",
+      "question": "O que causa desgaste de rolamento? Relacione com o contexto fornecido sem confirmar defeito real.",
+      "asset_tag": "MTR-001",
+      "context": "DADOS EXCLUSIVAMENTE SIMULADOS PARA TESTE. MTR-001: velocidade RMS 6,9 mm/s, temperatura 55,2 °C. Classificador demonstrativo: bearing_wear, confiança 0,869; baseline e autoencoder indisponíveis. Não existem laudo, inspeção ou manutenção confirmada. Não são medições atuais da Forzy.",
+      "elapsed_seconds": 4.851,
+      "output": {
+        "answer": "O desgaste de rolamento em motores elétricos pode ser causado por diversos fatores, conforme descrito na documentação que você forneceu. Aqui estão as principais causas identificadas:\n\n1. **Lubrificação inadequada ou contaminação do lubrificante**: O lubrificante é fundamental para reduzir o atrito entre os componentes do rolamento. Se a lubrificação não for adequada, isso pode levar ao desgaste acelerado.\n\n2. **Fim da vida útil do rolamento**: Com o tempo, os rolamentos inevitavelmente se desgastam e perdem sua capacidade de suportar cargas, o que pode resultar em falhas.\n\n3. **Cargas axiais excessivas**: Forças não desejadas que atuam na direção do eixo podem prejudicar o rolamento e aumentar sua taxa de desgaste.\n\n4. **Corrente elétrica de eixo**: Motores que operam com inversores podem sofrer descargas elétricas que passam pelos rolamentos, um fenômeno conhecido como fluting, que também acelera o desgaste.\n\nEssas causas se relacionam diretamente com os sintomas de desgaste de rolamento, como o aumento na vibração, a elevação da temperatura do mancal e o ruído característico. \n\nLembre-se de que, no contexto fornecido, os dados são simulados e não representam medições atuais. Portanto, recomenda-se uma inspeção real por parte da equipe de manutenção para confirmar a condição dos rolamentos e determinar ações apropriadas.",
+        "mode": "openai",
+        "sources": [
+          {
+            "document_id": "troubleshooting-falhas",
+            "document_title": "Troubleshooting - Falhas Comuns em Motores Eletricos",
+            "snippet": "# Troubleshooting - Falhas Comuns em Motores Eletricos Guia de diagnostico das falhas mais frequentes em motores de inducao, com sintomas observaveis na telemetria do Predicta e acoes recomendadas. ## Desgaste de rolamen...",
+            "score": 0.301
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "## Estagios da degradacao 1. **Incipiente**: micro-defeito; energia so em altas frequencias (envelope). 2. **Intermediario**: aceleracao RMS sobe de forma consistente; ruido audivel. 3. **Avancado**: velocidade RMS cresc...",
+            "score": 0.211
+          },
+          {
+            "document_id": "plano-manutencao",
+            "document_title": "Plano de Manutencao - Motores Eletricos Industriais",
+            "snippet": "# Plano de Manutencao - Motores Eletricos Industriais ## Estrategia de manutencao O Predicta apoia a transicao de uma manutencao corretiva ou baseada em calendario para uma manutencao **preditiva**, orientada pela condic...",
+            "score": 0.2002
+          }
+        ],
+        "asset_tag": "MTR-001",
+        "used_asset_context": true
+      }
+    },
+    {
+      "name": "insufficient",
+      "question": "Qual a pressão de operação do óleo hidráulico da prensa?",
+      "asset_tag": null,
+      "context": null,
+      "elapsed_seconds": 0.001,
+      "output": {
+        "answer": "Não encontrei informação suficiente na base de conhecimento. Não há trecho diretamente relacionado à sua pergunta. Tente reformular com termos mais específicos (ex.: vibração, rolamento, sobrecarga, temperatura).\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [],
+        "asset_tag": null,
+        "used_asset_context": false
+      }
+    }
+  ],
+  "retrieval_configuration": {
+    "top_k": 4,
+    "chunk_size": 800,
+    "overlap": 150,
+    "min_similarity": 0.2
+  },
+  "prompt_sha256": "5ea72725fb2fc1bb52acaa023c274a72fcf1a8bfe8f4e14d669c1298a256c628",
+  "service_sha256": "498263ce73c11b63769eeda1adb978c22a6dc94f5a7fe61b95cb0a4e958562bb",
+  "limitations": "Three cases; no population-level hallucination estimate, no field validation; provider billing usage not returned by this client"
+}

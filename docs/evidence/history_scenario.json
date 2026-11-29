@@ -1,0 +1,43 @@
+{
+  "executed_at": "2026-11-20T01:39:16.193181+00:00",
+  "environment": "ASGI + SQLite em memória; OS persistida de teste; sem serviço externo",
+  "data_origin": "Registro de manutenção SIMULADO inserido no banco de teste; não é manutenção real da Forzy.",
+  "input": {
+    "message": "Qual o histórico de manutenção do MTR-H01?"
+  },
+  "expected": "Somente OS da TAG, com número, data, status, sintoma e ação; sem inventar reparo ou CMMS.",
+  "http_status": 200,
+  "obtained": {
+    "message": "Histórico de manutenção registrado no Predicta — MTR-H01.\n\nMTR-H01-OS001 | abertura: 2026-11-19T12:30:00 | status: aberta | sintoma: vibração | hipótese registrada: Suspeita de desalinhamento | ação registrada: Inspeção visual registrada; encaminhado para alinhamento.\n\nFonte: ordens persistidas no Predicta, somente desta TAG. Não inclui histórico externo de CMMS/ERP. Abertura de OS não comprova reparo executado.",
+    "state": {
+      "step": "aguardando_ativo",
+      "asset_tag": "MTR-H01",
+      "asset_name": "Mancal de teste",
+      "symptom": null,
+      "not_found_attempts": 0,
+      "pending_history": false
+    },
+    "quick_replies": [],
+    "diagnosis": null,
+    "work_order": null,
+    "maintenance_history": [
+      {
+        "id": "d3cb1d24-7de8-46d6-b170-3aec517fbcdb",
+        "number": "MTR-H01-OS001",
+        "asset_tag": "MTR-H01",
+        "symptom": "vibração",
+        "fault": "Suspeita de desalinhamento",
+        "confidence": 0.7,
+        "priority": "media",
+        "status": "aberta",
+        "actions_taken": "Inspeção visual registrada; encaminhado para alinhamento.",
+        "opened_by": "operador-teste",
+        "created_at": "2026-11-19T12:30:00"
+      }
+    ],
+    "handoff": null,
+    "sources": [],
+    "done": false
+  },
+  "analysis": "Endpoint, serviço e SQL SQLite exercitados. Não valida PostgreSQL nem LLM real."
+}

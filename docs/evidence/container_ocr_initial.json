@@ -1,0 +1,81 @@
+{
+  "tesseract": "tesseract 5.5.0",
+  "plates": [
+    {
+      "file": "placa_dutchi_dm1.png",
+      "coverage": 1.0,
+      "fields": {
+        "manufacturer": "Dutchi",
+        "model": "DM1 132M",
+        "power_kw": "7,5",
+        "voltage_v": "220",
+        "nominal_current_a": "26",
+        "frequency_hz": "60",
+        "nominal_rpm": "1760",
+        "ip_rating": "IP55",
+        "insulation_class": "F",
+        "power_factor": "0,82"
+      },
+      "passed": true
+    },
+    {
+      "file": "placa_metalcorte_mc.png",
+      "coverage": 1.0,
+      "fields": {
+        "manufacturer": "Metalcorte",
+        "model": "MC-100L4",
+        "power_kw": "3,0",
+        "voltage_v": "220/380",
+        "nominal_current_a": "11,5/6,6",
+        "frequency_hz": "60",
+        "nominal_rpm": "1740",
+        "ip_rating": "IP54",
+        "insulation_class": "B",
+        "service_factor": "1,0"
+      },
+      "passed": true
+    },
+    {
+      "file": "placa_siemens_1la7.png",
+      "coverage": 1.0,
+      "fields": {
+        "manufacturer": "Siemens",
+        "model": "1LA7 130-4AA60",
+        "power_kw": "5,5",
+        "voltage_v": "380",
+        "nominal_current_a": "11,8",
+        "frequency_hz": "60",
+        "nominal_rpm": "1745",
+        "ip_rating": "IP55",
+        "insulation_class": "F",
+        "service_factor": "1.15"
+      },
+      "passed": true
+    },
+    {
+      "file": "placa_weg_w22.png",
+      "coverage": 1.0,
+      "fields": {
+        "manufacturer": "Weg",
+        "model": "W22 IR3 PREMIUM",
+        "power_kw": "7,5",
+        "voltage_v": "220/380",
+        "nominal_current_a": "25,4/14,7",
+        "frequency_hz": "60",
+        "nominal_rpm": "1755",
+        "ip_rating": "IP55",
+        "insulation_class": "F",
+        "service_factor": "1.15",
+        "power_factor": "0,83"
+      },
+      "passed": true
+    }
+  ],
+  "plate_test_passed": true,
+  "rotated_default_empty": false,
+  "rotated_fallback_nonempty": true,
+  "fallback_test_passed": false,
+  "executed_at": "2026-11-20T02:15:36.517486+00:00",
+  "origin": "Generated repository sample plates; real Tesseract engine; not photographs from the field",
+  "image": "sha256:e26f81e8f4d4a852df75910d1f2033c4f4e9f7aa45e51a8f3cfafe0d9ff69ac6"
+}

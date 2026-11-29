@@ -1,0 +1,670 @@
+{
+  "timestamp": "2026-11-20T02:27:17.355425+00:00",
+  "project": "predicta-validation",
+  "storage": "PostgreSQL16 + TimescaleDB16; new project volumes",
+  "checks": [
+    {
+      "name": "liveness",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "status": "ok",
+        "project": "Predicta",
+        "environment": "development",
+        "version": "0.4.0"
+      }
+    },
+    {
+      "name": "database readiness",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "ready": true,
+        "checks": {
+          "catalog": "ok",
+          "timeseries": "ok"
+        }
+      }
+    },
+    {
+      "name": "anonymous users rejected by role guard",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "response": {
+        "detail": "Acesso negado: requer o papel 'admin' ou superior."
+      }
+    },
+    {
+      "name": "anonymous ML rejected",
+      "status": 401,
+      "expected": 401,
+      "passed": true,
+      "response": {
+        "detail": "Esta operacao exige uma sessao. Faca login."
+      }
+    },
+    {
+      "name": "admin database login",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "token_type": "bearer",
+        "username": "admin",
+        "role": "admin"
+      }
+    },
+    {
+      "name": "viewer database login",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "token_type": "bearer",
+        "username": "viewer",
+        "role": "viewer"
+      }
+    },
+    {
+      "name": "viewer users denied",
+      "status": 403,
+      "expected": 403,
+      "passed": true,
+      "response": {
+        "detail": "Acesso negado: requer o papel 'admin' ou superior."
+      }
+    },
+    {
+      "name": "seed users",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": [
+        {
+          "id": "faa9477d-70b1-496b-82e8-237d7fa9a87d",
+          "username": "admin",
+          "role": "admin",
+          "full_name": "Administrador do Sistema",
+          "is_active": true,
+          "created_at": "2026-11-20T02:24:10.945491Z"
+        },
+        {
+          "id": "db3cf511-3f20-4c44-9fc9-371fac71c7e2",
+          "username": "auditor",
+          "role": "auditor",
+          "full_name": "Auditor de Seguranca",
+          "is_active": true,
+          "created_at": "2026-11-20T02:24:11.097452Z"
+        },
+        {
+          "id": "fdf71251-215b-41c2-b1f4-a3ceec692942",
+          "username": "gestor",
+          "role": "engineer",
+          "full_name": "Gestor de Planta",
+          "is_active": true,
+          "created_at": "2026-11-20T02:24:10.997560Z"
+        },
+        {
+          "id": "6cc82516-087f-4a33-a795-187682210970",
+          "username": "operador",
+          "role": "operator",
+          "full_name": "Tecnico de Operacao",
+          "is_active": true,
+          "created_at": "2026-11-20T02:24:11.047060Z"
+        },
+        {
+          "id": "a91fe3d2-ff4a-46fc-bf44-b9760d69cf78",
+          "username": "viewer",
+          "role": "viewer",
+          "full_name": "Visualizador",
+          "is_active": true,
+          "created_at": "2026-11-20T02:24:11.147922Z"
+        }
+      ]
+    },
+    {
+      "name": "seed asset",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "asset_type": "mancal",
+        "name": "Bancada de teste — mancal lado bomba",
+        "parent_tag": "MTR-F00",
+        "manufacturer": "Forzy",
+        "model": "Bancada bomba de teste R11.06-2130-B01A",
+        "serial_number": null,
+        "power_kw": null,
+        "voltage_v": 220.0,
+        "nominal_current_a": null,
+        "nominal_rpm": null,
+        "connection_type": null,
+        "insulation_class": null,
+        "ip_rating": null,
+        "weight_kg": null,
+        "manufacture_date": null,
+        "plant_id": "67093ee5-b748-4c36-8c1f-6b286e0d5ad9",
+        "area_id": "2674e1d3-a175-4d8b-84ac-5d601fbcd330",
+        "position_x": 0.32,
+        "position_y": 0.68,
+        "datasheet_url": null,
+        "status": "ok",
+        "data_origin": "importacao",
+        "registration_photo_at": null,
+        "ocr_engine_version": null,
+        "ocr_confidence": null,
+        "validated_by": null,
+        "validated_at": null,
+        "image_source": null,
+        "visual_condition": null,
+        "vib_warning": 6.38,
+        "vib_critical": 6.92,
+        "temp_warning": 34.0,
+        "temp_critical": 41.0,
+        "id": "2b4883d8-dd67-4b37-b6b0-499179c92ea5",
+        "tag": "MTR-F01",
+        "created_at": "2026-11-20T02:24:10.891046Z",
+        "updated_at": "2026-11-20T02:27:05.052864Z"
+      }
+    },
+    {
+      "name": "real historical latest",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "asset_tag": "MTR-F01",
+        "readings": [
+          {
+            "variable": "Temperatura",
+            "value": 32.0,
+            "unit": "C",
+            "quality": 0,
+            "time": "2026-05-19T18:43:14.082000Z"
+          },
+          {
+            "variable": "Vibracao_Aceleracao_RMS",
+            "value": 0.0,
+            "unit": "g",
+            "quality": 0,
+            "time": "2026-05-19T18:43:14.082000Z"
+          },
+          {
+            "variable": "Vibracao_Velocidade_RMS",
+            "value": 0.03,
+            "unit": "mm/s",
+            "quality": 0,
+            "time": "2026-05-19T18:43:14.082000Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "simulated OPC-UA live latest",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "asset_tag": "MTR-001",
+        "readings": [
+          {
+            "variable": "Corrente",
+            "value": 20.948,
+            "unit": "A",
+            "quality": 0,
+            "time": "2026-11-20T02:27:10.020340Z"
+          },
+          {
+            "variable": "Rotacao",
+            "value": 1750.34,
+            "unit": "RPM",
+            "quality": 0,
+            "time": "2026-11-20T02:27:10.020552Z"
+          },
+          {
+            "variable": "Temperatura",
+            "value": 59.193,
+            "unit": "C",
+            "quality": 0,
+            "time": "2026-11-20T02:27:10.020451Z"
+          },
+          {
+            "variable": "Tensao",
+            "value": 217.964,
+            "unit": "V",
+            "quality": 0,
+            "time": "2026-11-20T02:27:10.020161Z"
+          },
+          {
+            "variable": "Vibracao_Aceleracao_RMS",
+            "value": 0.2257,
+            "unit": "g",
+            "quality": 0,
+            "time": "2026-11-20T02:27:10.020742Z"
+          },
+          {
+            "variable": "Vibracao_Velocidade_RMS",
+            "value": 1.6871,
+            "unit": "mm/s",
+            "quality": 0,
+            "time": "2026-11-20T02:27:10.020649Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ML model status",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "ready": true,
+        "model_version": "v20260827043722",
+        "trained_at": "2026-08-27T04:37:22.453797Z",
+        "n_samples": 7183
+      }
+    },
+    {
+      "name": "ML imported historical prediction",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "ready": true,
+        "available": false,
+        "asset_tag": "MTR-F01",
+        "score": null,
+        "decision": null,
+        "model_version": null
+      }
+    },
+    {
+      "name": "ML missing normal attestation rejected",
+      "status": 422,
+      "expected": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "normal_start"
+            ],
+            "msg": "Field required",
+            "input": {
+              "asset_tag": "MTR-F01"
+            }
+          },
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "normal_end"
+            ],
+            "msg": "Field required",
+            "input": {
+              "asset_tag": "MTR-F01"
+            }
+          },
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "confirmed_normal"
+            ],
+            "msg": "Field required",
+            "input": {
+              "asset_tag": "MTR-F01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ML fault on live simulated OPC-UA",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "ready": true,
+        "available": true,
+        "asset_tag": "MTR-001",
+        "fault": "normal",
+        "confidence": 0.998,
+        "simulated": true,
+        "note": "Treinado em dado simulado (motor de demonstracao)."
+      }
+    },
+    {
+      "name": "RAG grounded offline",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "answer": "Com base na documentação técnica do Predicta:\n\n[Troubleshooting - Falhas Comuns em Motores Eletricos]\n# Troubleshooting - Falhas Comuns em Motores Eletricos Guia de diagnostico das falhas mais frequentes em motores de inducao, com sintomas observaveis na telemetria do Predicta e acoes recomendadas. ## Desgaste de rolamento (bearing wear) **Sintomas** - Aumento gradual da vibracao, mais acentuado na aceleracao RMS. - Elevacao da temperatura da carcaca proxima ao mancal. - Ruido de rolamento (zumbido ou estalido) que piora com o tempo. **Causas provaveis** - Lubrificacao inadequada ou contaminacao do lubrificante. - Fim da vida util do rolamento; cargas axiais excessivas. - Corrente eletrica de...\n\n[Rolamentos e Lubrificacao - Guia Detalhado]\n# Rolamentos e Lubrificacao - Guia Detalhado Aprofunda o tema dos rolamentos, principal origem de falha mecanica em motores de inducao. Complementa o \"Plano de Manutencao\" e o \"Troubleshooting - Falhas Comuns\". ## Por que o rolamento e critico A maioria das falhas mecanicas de motores comeca no rolamento. A degradacao costuma ser gradual e **detectavel com antecedencia** pela vibracao - por isso e o alvo principal da manutencao preditiva. ## Lubrificacao correta\n\nContexto do ativo:\nAtivo: MTR-F01\nÚltimas leituras registradas (conferir horário de coleta): Temperatura=32.0 C (coleta: 2026-05-19T18:43:14.082000+00:00); Vibracao_Aceleracao_RMS=0.0 g (coleta: 2026-05-19T18:43:14.082000+00:00); Vibracao_Velocidade_RMS=0.03 mm/s (coleta: 2026-05-19T18:43:14.082000+00:00)\nAlertas ativos: nenhum\nBaseline: {\"ready\":true,\"available\":false,\"asset_tag\":\"MTR-F01\",\"score\":null,\"decision\":null,\"model_version\":null}\nAnomalia: {\"ready\":true,\"available\":false,\"asset_tag\":\"MTR-F01\",\"reconstruction_error\":null,\"threshold\":null,\"is_anomaly\":null,\"model_version\":null}\nClassificador de falhas: {\"ready\":true,\"available\":false,\"asset_tag\":\"MTR-F01\",\"fault\":null,\"confidence\":null,\"simulated\":true,\"note\":\"Classificacao de falha (simulada) so no ativo de demonstracao.\"}\nRUL: Historico insuficiente para estimar o RUL.\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [
+          {
+            "document_id": "troubleshooting-falhas",
+            "document_title": "Troubleshooting - Falhas Comuns em Motores Eletricos",
+            "snippet": "# Troubleshooting - Falhas Comuns em Motores Eletricos Guia de diagnostico das falhas mais frequentes em motores de inducao, com sintomas observaveis na telemetria do Predicta e acoes recomendadas. ## Desgaste de rolamen...",
+            "score": 0.3016
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "# Rolamentos e Lubrificacao - Guia Detalhado Aprofunda o tema dos rolamentos, principal origem de falha mecanica em motores de inducao. Complementa o \"Plano de Manutencao\" e o \"Troubleshooting - Falhas Comuns\". ## Por qu...",
+            "score": 0.2426
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "## Boas praticas de troca - Usar ferramenta de extracao/montagem adequada; nunca golpear o rolamento. - Aquecer o rolamento (indutor) para montagem por interferencia, sem exceder a temperatura recomendada. - Registrar na...",
+            "score": 0.21
+          }
+        ],
+        "asset_tag": "MTR-F01",
+        "used_asset_context": true
+      }
+    },
+    {
+      "name": "RAG unknown abstention",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "response": {
+        "answer": "Não encontrei informação suficiente na base de conhecimento. Não há trecho diretamente relacionado à sua pergunta. Tente reformular com termos mais específicos (ex.: vibração, rolamento, sobrecarga, temperatura).\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [],
+        "asset_tag": null,
+        "used_asset_context": false
+      }
+    }
+  ],
+  "llm": "offline; OpenAI and Anthropic keys explicitly empty",
+  "previous_attempts": [
+    {
+      "timestamp": "2026-11-20T01:42:08.011488+00:00",
+      "project": "predicta-validation",
+      "runtime_validated": false,
+      "result": "blocked_before_container_start",
+      "attempted": [
+        "Started Docker Desktop hidden successfully",
+        "Verified Docker Server29.1.3 and WSL2 engine",
+        "Generated private secrets using bootstrap_env into ignored tmp/stack-validation",
+        "Resolved isolated Compose configuration with project-specific volumes and loopback ports",
+        "Built backend and OPC-UA images from clean Linux bases",
+        "Frontend npm ci installed503 packages; image unpack stalled",
+        "Attempted readiness polling; no API became available"
+      ],
+      "blockers": [
+        {
+          "kind": "disk_full",
+          "evidence": "npm ENOSPC; Get-PSDrive C Free=0 bytes",
+          "observed_used_bytes": 999138783232
+        },
+        {
+          "kind": "docker_engine_unavailable",
+          "evidence": "docker system df: Docker Desktop is unable to start"
+        }
+      ],
+      "recovery": {
+        "stopped": "Only this task build, fixture API/frontend, Docker Desktop started for task",
+        "removed": "Only generated frontend/.next (255626055 logical bytes)",
+        "free_bytes_after": 1165094912,
+        "preserved": "All Docker volumes/images and global npm cache"
+      },
+      "versions": {
+        "docker": "29.1.3",
+        "compose": "5.0.0-desktop.1",
+        "backend_built": {
+          "python": "3.11",
+          "scikit-learn": "1.8.0",
+          "pandas": "3.1.1",
+          "sqlalchemy": "2.1.9",
+          "fastapi": "0.115.14"
+        }
+      },
+      "digests": {
+        "python_base": "sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535",
+        "node_base": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+        "backend_built_manifest": "sha256:3a1e3e80ad83967e7d9d315752684c3b9f09ce21f1935c52736207ee7dea8192"
+      },
+      "not_exercised": [
+        "PostgreSQL/Timescale startup",
+        "Alembic migrations against Postgres",
+        "Seed/import on real DB",
+        "API readiness/RBAC/ML/RAG against real stack"
+      ],
+      "reproduction": [
+        "python tools/validate_stack_prepare.py",
+        "docker compose -f tmp/stack-validation/compose.json -p predicta-validation up -d --build",
+        "python tools/validate_stack_smoke.py"
+      ],
+      "ports": {
+        "api": 18000,
+        "frontend": 13001,
+        "postgres": 15432,
+        "timescale": 15434
+      },
+      "production_fix": "Compose backend now invokes sh start.sh for migrations + seed + history import before API"
+    }
+  ],
+  "semantic_checks": {
+    "rag_sources_present": true,
+    "rag_offline": true,
+    "unknown_has_no_sources": true,
+    "live_fault_available_and_simulated": true
+  },
+  "docker": {
+    "exit_code": 0,
+    "output": "{\"Client\":{\"Version\":\"29.1.3\",\"ApiVersion\":\"1.52\",\"DefaultAPIVersion\":\"1.52\",\"GitCommit\":\"f52814d\",\"GoVersion\":\"go1.25.5\",\"Os\":\"windows\",\"Arch\":\"amd64\",\"BuildTime\":\"Fri Dec 12 14:51:52 2025\",\"Context\":\"desktop-linux\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Desktop 4.56.0 (214940)\"},\"Version\":\"29.1.3\",\"ApiVersion\":\"1.52\",\"MinAPIVersion\":\"1.44\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.1.3\",\"Details\":{\"ApiVersion\":\"1.52\",\"Arch\":\"amd64\",\"BuildTime\":\"Fri Dec 12 14:49:51 2025\",\"Experimental\":\"false\",\"GitCommit\":\"fbf3ed2\",\"GoVersion\":\"go1.25.5\",\"KernelVersion\":\"6.6.87.2-microsoft-standard-WSL2\",\"MinAPIVersion\":\"1.44\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v2.2.1\",\"Details\":{\"GitCommit\":\"dea7da592f5d1d2b7755e3a161be07f43fad8f75\"}},{\"Name\":\"runc\",\"Version\":\"1.3.4\",\"Details\":{\"GitCommit\":\"v1.3.4-0-gd6d73eb8\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"GitCommit\":\"fbf3ed2\",\"GoVersion\":\"go1.25.5\",\"KernelVersion\":\"6.6.87.2-microsoft-standard-WSL2\",\"BuildTime\":\"2025-12-12T14:49:51.000000000+00:00\"}}"
+  },
+  "containers": {
+    "exit_code": 0,
+    "output": "{\"Command\":\"\\\"sh start.sh\\\"\",\"CreatedAt\":\"2026-11-19 23:24:02 -0300 -03\",\"ExitCode\":0,\"Health\":\"healthy\",\"ID\":\"4077bed50aca\",\"Image\":\"predicta-validation-backend\",\"Labels\":\"com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.version=5.0.0,desktop.docker.io/ports/8000/tcp=127.0.0.1:18000,desktop.docker.io/mounts/0/Target=/rag,com.docker.compose.container-number=1,com.docker.compose.image=sha256:951f37e46e3de98e1391e9ca3aa5a3b21d2f33b2bc3b7e0348817736e9b3dc8b,com.docker.compose.replace=backend-1,desktop.docker.io/mounts/0/Source=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\rag,com.docker.compose.config-hash=0da1e3f29f376aca510b926a9a81f211d0fc4d79d34ea814d41e332610effd47,desktop.docker.io/ports.scheme=v2,desktop.docker.io/mounts/0/SourceKind=hostFile,com.docker.compose.depends_on=timescaledb:service_healthy:false,opcua-simulator:service_started:false,postgres:service_healthy:false,redis:service_started:false,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.service=backend,com.docker.compose.project=predicta-validation\",\"LocalVolumes\":\"0\",\"Mounts\":\"/run/desktop/m…\",\"Name\":\"predicta-validation-backend-1\",\"Names\":\"predicta-validation-backend-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:18000-\\u003e8000/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8000,\"PublishedPort\":18000,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"backend\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes (healthy)\"}\n{\"Command\":\"\\\"dumb-init -- chroma…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":255,\"Health\":\"\",\"ID\":\"c612c84af713\",\"Image\":\"chromadb/chroma:latest\",\"Labels\":\"desktop.docker.io/ports/8000/tcp=127.0.0.1:18001,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.project=predicta-validation,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.service=chromadb,com.docker.compose.version=5.0.0,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=e0262027527fe023598361c57a0ef8f4590141b9462f1a4d729412cb8b72d3d4,com.docker.compose.image=sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json\",\"LocalVolumes\":\"1\",\"Mounts\":\"predicta-valid…\",\"Name\":\"predicta-validation-chromadb-1\",\"Names\":\"predicta-validation-chromadb-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:18001-\\u003e8000/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8000,\"PublishedPort\":18001,\"Protocol\":\"tcp\"}],\"RunningFor\":\"33 minutes ago\",\"Service\":\"chromadb\",\"Size\":\"0B\",\"State\":\"exited\",\"Status\":\"Exited (255) 12 minutes ago\"}\n{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-11-19 23:24:03 -0300 -03\",\"ExitCode\":0,\"Health\":\"\",\"ID\":\"30d6f3e27aac\",\"Image\":\"predicta-validation-frontend\",\"Labels\":\"com.docker.compose.replace=frontend-1,com.docker.compose.service=frontend,com.docker.compose.version=5.0.0,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.image=sha256:91be2c7ca17ffdfbdd79af55a798a692afe390125a326c01ff37350a8e094594,com.docker.compose.oneoff=False,com.docker.compose.project=predicta-validation,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:13001,com.docker.compose.config-hash=f95d808e0faab1ae98894ced951efe72e6ddedf8c135172efc78efdfa5785515,com.docker.compose.container-number=1,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"predicta-validation-frontend-1\",\"Names\":\"predicta-validation-frontend-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:13001-\\u003e3000/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":3000,\"PublishedPort\":13001,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"frontend\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 2 minutes\"}\n{\"Command\":\"\\\"/docker-entrypoint.…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":255,\"Health\":\"\",\"ID\":\"618322e07849\",\"Image\":\"eclipse-mosquitto:2\",\"Labels\":\"com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.service=mosquitto,org.opencontainers.image.title=eclipse-mosquitto,com.docker.compose.depends_on=,com.docker.compose.version=5.0.0,desktop.docker.io/mounts/0/Source=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\docker\\\\mosquitto.conf,org.opencontainers.image.description=Eclipse Mosquitto MQTT Broker,org.opencontainers.image.licenses=EPL-2.0 OR BSD-3-Clause,org.opencontainers.image.version=2.1.2,com.docker.compose.config-hash=96a5d3e68fa5443157a00b8a93ac5af5bda23b74de62e5224404d07071935376,com.docker.compose.image=sha256:a908c65cc8e67ec9d292ef27c2c0360dbaaee7eb1b935cdd194e67697f15dea1,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Target=/mosquitto/config/mosquitto.conf,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.authors=Roger Light \\u003croger@atchoo.org\\u003e,org.opencontainers.image.url=https://mosquitto.org/,com.docker.compose.project=predicta-validation,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,desktop.docker.io/ports/1883/tcp=127.0.0.1:11883,org.opencontainers.image.documentation=https://mosquitto.org/documentation/,org.opencontainers.image.source=https://github.com/eclipse-mosquitto/mosquitto\",\"LocalVolumes\":\"2\",\"Mounts\":\"/run/desktop/m…,4cbe37a15de99a…,1f49c7b390b582…\",\"Name\":\"predicta-validation-mosquitto-1\",\"Names\":\"predicta-validation-mosquitto-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:11883-\\u003e1883/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":1883,\"PublishedPort\":11883,\"Protocol\":\"tcp\"}],\"RunningFor\":\"33 minutes ago\",\"Service\":\"mosquitto\",\"Size\":\"0B\",\"State\":\"exited\",\"Status\":\"Exited (255) 12 minutes ago\"}\n{\"Command\":\"\\\"python -u server.py\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":0,\"Health\":\"\",\"ID\":\"34c25f89919a\",\"Image\":\"predicta-validation-opcua-simulator\",\"Labels\":\"desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=221eb4fefdc6dc9ec794f1c348dd26808d7ec657a0f06b2e9f9b9af5219e492d,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.service=opcua-simulator,desktop.docker.io/ports/4840/tcp=127.0.0.1:14840,com.docker.compose.image=sha256:4669a09519acaa92ca8906f26432a620ba79ab7351afe85146c04dc0aab54faa,com.docker.compose.project=predicta-validation,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.version=5.0.0\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"predicta-validation-opcua-simulator-1\",\"Names\":\"predicta-validation-opcua-simulator-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:14840-\\u003e4840/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":4840,\"PublishedPort\":14840,\"Protocol\":\"tcp\"}],\"RunningFor\":\"33 minutes ago\",\"Service\":\"opcua-simulator\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 12 minutes\"}\n{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-11-19 23:24:01 -0300 -03\",\"ExitCode\":0,\"Health\":\"healthy\",\"ID\":\"7eda825dfcc9\",\"Image\":\"postgres:16-alpine\",\"Labels\":\"com.docker.compose.container-number=1,com.docker.compose.image=sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50,com.docker.compose.oneoff=False,com.docker.compose.project=predicta-validation,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/5432/tcp=127.0.0.1:15432,com.docker.compose.depends_on=,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.replace=postgres-1,com.docker.compose.service=postgres,com.docker.compose.version=5.0.0,com.docker.compose.config-hash=a3aafb6b71377617653e210ebbd4f6fff2d0d4045e6ab874129d2640a3f25f59\",\"LocalVolumes\":\"1\",\"Mounts\":\"predicta-valid…\",\"Name\":\"predicta-validation-postgres-1\",\"Names\":\"predicta-validation-postgres-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:15432-\\u003e5432/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":5432,\"PublishedPort\":15432,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"postgres\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes (healthy)\"}\n{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-11-19 22:53:42 -0300 -03\",\"ExitCode\":0,\"Health\":\"healthy\",\"ID\":\"713aa8a3d77f\",\"Image\":\"redis:7-alpine\",\"Labels\":\"com.docker.compose.service=redis,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.project=predicta-validation,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.version=5.0.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/6379/tcp=127.0.0.1:16379,com.docker.compose.config-hash=54073de88461e59553ec4ab5a273844cc41ebc356b79c82c29bf8c416bcffb23,com.docker.compose.image=sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json\",\"LocalVolumes\":\"1\",\"Mounts\":\"57d803bd8a7c3c…\",\"Name\":\"predicta-validation-redis-1\",\"Names\":\"predicta-validation-redis-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:16379-\\u003e6379/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":6379,\"PublishedPort\":16379,\"Protocol\":\"tcp\"}],\"RunningFor\":\"33 minutes ago\",\"Service\":\"redis\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 12 minutes (healthy)\"}\n{\"Command\":\"\\\"docker-entrypoint.s…\\\"\",\"CreatedAt\":\"2026-11-19 23:24:01 -0300 -03\",\"ExitCode\":0,\"Health\":\"healthy\",\"ID\":\"d49e1dffcbea\",\"Image\":\"timescale/timescaledb:latest-pg16\",\"Labels\":\"com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:51eb3bcdfc41f481c797026813d9d457fb5cbc8ea370a65640d8cda13a4040c1,com.docker.compose.project=predicta-validation,com.docker.compose.service=timescaledb,com.docker.compose.version=5.0.0,desktop.docker.io/ports.scheme=v2,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation\\\\compose.json,com.docker.compose.project.working_dir=C:\\\\Users\\\\vinic\\\\Downloads\\\\CS4GenAI\\\\predicta-forzy\\\\tmp\\\\stack-validation,com.docker.compose.replace=timescaledb-1,desktop.docker.io/ports/5432/tcp=127.0.0.1:15434,maintainer=Timescale https://www.timescale.com,com.docker.compose.config-hash=23c8ee42ed2a9aa7e2899b5a842e8f32760adfa8a1864bf571c7736970f21a7e\",\"LocalVolumes\":\"1\",\"Mounts\":\"predicta-valid…\",\"Name\":\"predicta-validation-timescaledb-1\",\"Names\":\"predicta-validation-timescaledb-1\",\"Networks\":\"predicta-validation_default\",\"Ports\":\"127.0.0.1:15434-\\u003e5432/tcp\",\"Project\":\"predicta-validation\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":5432,\"PublishedPort\":15434,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 minutes ago\",\"Service\":\"timescaledb\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 3 minutes (healthy)\"}"
+  },
+  "images": {
+    "exit_code": 0,
+    "output": "[{\"ID\":\"sha256:51eb3bcdfc41f481c797026813d9d457fb5cbc8ea370a65640d8cda13a4040c1\",\"ContainerName\":\"predicta-validation-timescaledb-1\",\"Repository\":\"timescale/timescaledb\",\"Tag\":\"latest-pg16\",\"Platform\":\"linux/amd64\",\"Size\":470100600,\"Created\":\"2026-05-12T14:11:20.243749648Z\",\"LastTagTime\":\"2026-05-17T03:12:32.334035509Z\"},{\"ID\":\"sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50\",\"ContainerName\":\"predicta-validation-postgres-1\",\"Repository\":\"postgres\",\"Tag\":\"16-alpine\",\"Platform\":\"linux/amd64\",\"Size\":109995527,\"Created\":\"2026-04-21T23:10:13.026446405Z\",\"LastTagTime\":\"2026-05-13T03:26:24.807190668Z\"},{\"ID\":\"sha256:91be2c7ca17ffdfbdd79af55a798a692afe390125a326c01ff37350a8e094594\",\"ContainerName\":\"predicta-validation-frontend-1\",\"Repository\":\"predicta-validation-frontend\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":87797653,\"Created\":\"2026-11-20T02:16:39.873594231Z\",\"LastTagTime\":\"2026-11-20T02:16:35.989990067Z\"},{\"ID\":\"sha256:4669a09519acaa92ca8906f26432a620ba79ab7351afe85146c04dc0aab54faa\",\"ContainerName\":\"predicta-validation-opcua-simulator-1\",\"Repository\":\"predicta-validation-opcua-simulator\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":59627546,\"Created\":\"2026-11-20T01:36:03.592181336Z\",\"LastTagTime\":\"2026-11-20T01:36:06.146630755Z\"},{\"ID\":\"sha256:a908c65cc8e67ec9d292ef27c2c0360dbaaee7eb1b935cdd194e67697f15dea1\",\"ContainerName\":\"predicta-validation-mosquitto-1\",\"Repository\":\"eclipse-mosquitto\",\"Tag\":\"2\",\"Platform\":\"linux/amd64\",\"Size\":10042047,\"Created\":\"2026-04-15T20:16:45.037603487Z\",\"LastTagTime\":\"2026-05-17T03:12:17.420332163Z\"},{\"ID\":\"sha256:951f37e46e3de98e1391e9ca3aa5a3b21d2f33b2bc3b7e0348817736e9b3dc8b\",\"ContainerName\":\"predicta-validation-backend-1\",\"Repository\":\"predicta-validation-backend\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":244972754,\"Created\":\"2026-11-20T02:22:54.728506933Z\",\"LastTagTime\":\"2026-11-20T02:23:09.657415799Z\"},{\"ID\":\"sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6\",\"ContainerName\":\"predicta-validation-chromadb-1\",\"Repository\":\"chromadb/chroma\",\"Tag\":\"latest\",\"Platform\":\"linux/amd64\",\"Size\":176177449,\"Created\":\"2026-05-05T01:49:45.652638163Z\",\"LastTagTime\":\"2026-05-17T03:12:26.821685282Z\"},{\"ID\":\"sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99\",\"ContainerName\":\"predicta-validation-redis-1\",\"Repository\":\"redis\",\"Tag\":\"7-alpine\",\"Platform\":\"linux/amd64\",\"Size\":16275739,\"Created\":\"2026-05-07T17:34:49.043581139Z\",\"LastTagTime\":\"2026-05-13T03:26:16.65151671Z\"}]"
+  },
+  "image_digests": [
+    {
+      "exit_code": 0,
+      "output": "\"sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6\" [\"chromadb/chroma:latest\"] [\"chromadb/chroma@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:4669a09519acaa92ca8906f26432a620ba79ab7351afe85146c04dc0aab54faa\" [\"predicta-validation-opcua-simulator:latest\"] [\"predicta-validation-opcua-simulator@sha256:4669a09519acaa92ca8906f26432a620ba79ab7351afe85146c04dc0aab54faa\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50\" [\"postgres:16-alpine\"] [\"postgres@sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:51eb3bcdfc41f481c797026813d9d457fb5cbc8ea370a65640d8cda13a4040c1\" [\"timescale/timescaledb:latest-pg16\"] [\"timescale/timescaledb@sha256:51eb3bcdfc41f481c797026813d9d457fb5cbc8ea370a65640d8cda13a4040c1\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99\" [\"redis:7-alpine\"] [\"redis@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:91be2c7ca17ffdfbdd79af55a798a692afe390125a326c01ff37350a8e094594\" [\"predicta-validation-frontend:latest\"] [\"predicta-validation-frontend@sha256:91be2c7ca17ffdfbdd79af55a798a692afe390125a326c01ff37350a8e094594\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:951f37e46e3de98e1391e9ca3aa5a3b21d2f33b2bc3b7e0348817736e9b3dc8b\" [\"predicta-validation-backend:latest\"] [\"predicta-validation-backend@sha256:951f37e46e3de98e1391e9ca3aa5a3b21d2f33b2bc3b7e0348817736e9b3dc8b\"]"
+    },
+    {
+      "exit_code": 0,
+      "output": "\"sha256:a908c65cc8e67ec9d292ef27c2c0360dbaaee7eb1b935cdd194e67697f15dea1\" [\"eclipse-mosquitto:2\"] [\"eclipse-mosquitto@sha256:a908c65cc8e67ec9d292ef27c2c0360dbaaee7eb1b935cdd194e67697f15dea1\"]"
+    }
+  ],
+  "migrations": {
+    "exit_code": 0,
+    "output": "0009_work_order_actions (head)\nINFO  [alembic.runtime.migration] Context impl PostgresqlImpl.\nINFO  [alembic.runtime.migration] Will assume transactional DDL."
+  },
+  "seed_idempotence": {
+    "exit_code": 0,
+    "output": "{\"timestamp\": \"2026-11-20T02:27:14.860815+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.seed\", \"message\": \"Ativo atualizado (ponto de medicao de MTR-F00): MTR-F01\"}\n{\"timestamp\": \"2026-11-20T02:27:14.862679+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.seed\", \"message\": \"Ativo atualizado (ponto de medicao de MTR-F00): MTR-F02\"}\n{\"timestamp\": \"2026-11-20T02:27:14.871424+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.seed\", \"message\": \"Seed concluido com sucesso.\"}"
+  },
+  "import_idempotence": {
+    "exit_code": 0,
+    "output": "Telemetria ja presente - importacao ignorada (idempotente)."
+  },
+  "python_packages": {
+    "exit_code": 0,
+    "output": "aiofiles==25.1.0\naiosqlite==0.22.1\nalembic==1.20.1\nannotated-types==0.8.0\nanyio==4.16.0\nargon2-cffi==25.1.0\nargon2-cffi-bindings==26.2.0\nasyncpg==0.32.0\nasyncua==1.1.8\ncertifi==2026.10.23\ncffi==2.1.1\ncharset-normalizer==3.5.2\nclick==8.5.1\ncloudpickle==3.1.3\ncryptography==50.0.2\nfastapi==0.115.14\nforzy-backend @ file:///app\ngreenlet==3.5.6\nh11==0.16.0\nhttpcore==1.0.9\nhttptools==0.9.0\nhttpx==0.28.1\nidna==3.20\njoblib==1.6.0\nMako==1.4.3\nMarkupSafe==3.0.4\nnumpy==2.4.6\npackaging==26.3\npandas==3.1.1\npillow==13.0.0\nprometheus-fastapi-instrumentator==7.1.0\nprometheus_client==0.26.0\npycparser==3.12\npydantic==2.14.4\npydantic-settings==2.16.3\npydantic_core==2.50.5\nPyJWT==2.15.1\npyOpenSSL==26.4.0\npypdf==7.1.1\npytesseract==0.3.13\npython-dateutil==4.0.0\npython-dotenv==1.2.4\npython-multipart==0.0.34\npytz==2026.6\nPyYAML==6.0.3\nreportlab==5.1.0\nscikit-learn==1.8.0\nscipy==1.17.1\nsortedcontainers==2.4.0\nSQLAlchemy==2.1.9\nstarlette==0.46.2\nthreadpoolctl==3.8.0\ntyping-inspection==0.4.5\ntyping_extensions==4.16.0\ntzdata==2026.6\nuvicorn==0.54.0\nuvloop==0.23.0\nwait_for2==0.3.2\nwatchfiles==1.3.0\nwebsockets==17.4"
+  },
+  "node_version": {
+    "exit_code": 0,
+    "output": "v22.23.5"
+  },
+  "timescale": {
+    "exit_code": 0,
+    "output": "plpgsql|1.0\ntimescaledb|2.27.0\nMTR-001|1169|2026-11-20 02:24:18.119282+00|2026-11-20 02:27:17.629115+00\nMTR-F01|21549|2026-05-19 14:46:10.921+00|2026-05-19 18:43:14.082+00\nMTR-F02|21549|2026-05-19 14:46:10.921+00|2026-05-19 18:43:14.082+00\ntelemetry_raw\ntelemetry_processed"
+  },
+  "catalog": {
+    "exit_code": 0,
+    "output": "PostgreSQL 16.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit\n4\n5"
+  },
+  "backend_logs": {
+    "exit_code": 0,
+    "output": "backend-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:25.528414+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.opcua.client\", \"message\": \"Subscription OPC-UA ativa: 6 nodes do ativo MTR-001\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:25.551186+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: janela normal confirmada necessaria asset=MTR-001\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:25.590959+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: modelo pronto carregado asset=MTR-F01 versao=v20260827043722\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:25.640404+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: modelo pronto carregado asset=MTR-F02 versao=v20260827043722\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:18.869204+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.97, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"230ade8530a44e9cb1c5d2e5a66c6bba\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:28.755785+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.4, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"bbb486d7d2654dedbdeed1529c07b918\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:37.866436+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 1.19, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"dbe975dc56dc4731a3796ccbeb192625\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:46.495504+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: janela normal confirmada necessaria asset=MTR-001\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:47.602437+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.32, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"7845ee5a540d4382ab4f48da6b61938f\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:24:57.051372+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.51, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"bb65cd80e80544e88c04ed90ef938a8e\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:25:06.375718+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.36, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"207b283cb8a94e39bc69628b2e4ac63d\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:25:14.037520+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: janela normal confirmada necessaria asset=MTR-001\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:25:16.048346+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.51, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"e716f450d92941668f5362603487c856\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:25:25.441293+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.47, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"b219c1765dd04b6f866267465621e7ff\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:25:34.898730+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.45, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"fb255037d3fa441f86a7e6a9ccca78ce\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:25:41.999486+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: janela normal confirmada necessaria asset=MTR-001\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:25:44.314668+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.55, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"a9281b2d53cf4ea3aa9231e7b1902a36\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:25:53.736944+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.29, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"36b71b8145b54778b9689cb739afdf1e\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:03.422438+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.27, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"6540780c63a04d8d80bbc864f9f01b0d\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:09.531207+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: janela normal confirmada necessaria asset=MTR-001\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:12.991021+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.28, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"ef48d914ca634fa2af6c507fc18916d9\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:22.408130+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.4, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"48cf36e38deb4410ba5fa9bb3080238b\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:31.825511+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.28, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"1a6e8bcc4a6d4f8894defa069c455c5d\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:37.481511+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: janela normal confirmada necessaria asset=MTR-001\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:41.244445+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.3, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"5bf9c093009a4749b59daabdc57c409c\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:42.610198+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/login\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 66.38, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"1760bae97bce4d2aa8aa3ee846b0639e\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:42.633758+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 9.39, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"247bb1db99334f5a9bb556c872c31c04\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:42.640134+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/me\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 13.73, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"d4e7244f46c84047aa01ff40106dbbd9\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:42.702280+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/assets\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 28.26, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"073538c4bfa44c7096abeb843ca9891e\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:42.704709+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/hierarchy\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 32.86, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"ad027fb6fdb349eda9330c95d58a43ca\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:42.705046+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 29.99, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"e7897c504bb5488eb76b0b2d9dd6fd14\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:42.793701+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/login\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 67.61, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"de71973a242c41549c59cbbfd6cae687\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:43.048337+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 5.69, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"830b4b50b8bc4b0db008326f41cb0f6b\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:43.048740+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/me\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 4.32, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"fc06c3450d9240aea98e97b6043e3e06\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:43.099426+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/greeting\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 1.37, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"6874ab3074934419ba4434935200740a\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:43.118040+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/hierarchy\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 21.61, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"87bb8d8b337946768179f7d34ffa5efb\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:43.127075+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/work-orders\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 17.91, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"506d80f852fb4d3588c11bf24008eca6\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:46.777680+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.volt\", \"message\": \"volt_interaction step=aguardando_sintoma asset=MTR-F01 symptom=- decision=dialogo\", \"asset_tag\": \"MTR-F01\", \"actor\": \"admin\", \"event\": \"volt_interaction\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:46.779370+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/message\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 21.34, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"ab045fbf72944f988b3a96f14cd76d36\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.073344+00:00\", \"level\": \"WARNING\", \"logger\": \"pypdf._cmap\", \"message\": \"fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/FirstChar': 32, '/Subtype': '/Type1', '/BaseFont': '/BMBFCV+HelveticaWorld-Regular', '/FontDescriptor': IndirectObject(147, 0, 128959662320848), '/Type': '/Font', '/Encoding': '/WinAnsiEncoding', '/LastChar': 248, '/Widths': [244, 0, 0, 0, 0, 0, 0, 0, 333, 333, 0, 0, 0, 0, 278, 0, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 850, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 559]}, but is not installed. Consider installing fontTools if you encounter encoding problems.\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.084422+00:00\", \"level\": \"WARNING\", \"logger\": \"pypdf._cmap\", \"message\": \"fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/FirstChar': 32, '/Subtype': '/Type1', '/BaseFont': '/LKGGEV+HelveticaWorld-Regular', '/FontDescriptor': IndirectObject(144, 0, 128959662320848), '/Type': '/Font', '/Encoding': '/WinAnsiEncoding', '/LastChar': 121, '/Widths': [244, 0, 355, 0, 0, 0, 0, 0, 0, 0, 0, 586, 0, 333, 278, 0, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 0, 0, 0, 0, 0, 868, 667, 0, 0, 0, 0, 598, 771, 0, 258, 0, 0, 0, 0, 731, 0, 646, 0, 714, 662, 0, 716, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 549, 0, 513, 570, 554, 277, 559, 552, 220, 0, 0, 220, 830, 552, 559, 565, 0, 326, 500, 277, 548, 0, 724, 0, 496]}, but is not installed. Consider installing fontTools if you encounter encoding problems.\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.247703+00:00\", \"level\": \"WARNING\", \"logger\": \"pypdf._cmap\", \"message\": \"fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/FirstChar': 32, '/Subtype': '/Type1', '/BaseFont': '/LKGGEV+HelveticaWorld-Regular', '/FontDescriptor': IndirectObject(144, 0, 128959662320848), '/Type': '/Font', '/Encoding': '/WinAnsiEncoding', '/LastChar': 121, '/Widths': [244, 0, 355, 0, 0, 0, 0, 0, 0, 0, 0, 586, 0, 333, 278, 0, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 0, 0, 0, 0, 0, 868, 667, 0, 0, 0, 0, 598, 771, 0, 258, 0, 0, 0, 0, 731, 0, 646, 0, 714, 662, 0, 716, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 549, 0, 513, 570, 554, 277, 559, 552, 220, 0, 0, 220, 830, 552, 559, 565, 0, 326, 500, 277, 548, 0, 724, 0, 496]}, but is not installed. Consider installing fontTools if you encounter encoding problems.\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.284326+00:00\", \"level\": \"WARNING\", \"logger\": \"pypdf._cmap\", \"message\": \"fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/FirstChar': 43, '/Subtype': '/Type1', '/BaseFont': '/BHKZKJ+HelveticaWorld-Regular', '/FontDescriptor': IndirectObject(153, 0, 128959662320848), '/Type': '/Font', '/Encoding': '/WinAnsiEncoding', '/LastChar': 81, '/Widths': [586, 0, 333, 0, 278, 0, 556, 556, 556, 556, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 723, 0, 0, 0, 0, 0, 258, 0, 0, 556, 0, 0, 0, 0, 778]}, but is not installed. Consider installing fontTools if you encounter encoding problems.\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.287918+00:00\", \"level\": \"WARNING\", \"logger\": \"pypdf._cmap\", \"message\": \"fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/FirstChar': 49, '/Subtype': '/Type1', '/BaseFont': '/QARPLB+HelveticaWorld-Regular', '/FontDescriptor': IndirectObject(151, 0, 128959662320848), '/Type': '/Font', '/Encoding': '/WinAnsiEncoding', '/LastChar': 52, '/Widths': [556, 556, 556, 556]}, but is not installed. Consider installing fontTools if you encounter encoding problems.\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.289804+00:00\", \"level\": \"WARNING\", \"logger\": \"pypdf._cmap\", \"message\": \"fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/FirstChar': 32, '/Subtype': '/Type1', '/BaseFont': '/LKGGEV+HelveticaWorld-Regular', '/FontDescriptor': IndirectObject(144, 0, 128959662320848), '/Type': '/Font', '/Encoding': '/WinAnsiEncoding', '/LastChar': 121, '/Widths': [244, 0, 355, 0, 0, 0, 0, 0, 0, 0, 0, 586, 0, 333, 278, 0, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 0, 0, 0, 0, 0, 868, 667, 0, 0, 0, 0, 598, 771, 0, 258, 0, 0, 0, 0, 731, 0, 646, 0, 714, 662, 0, 716, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 549, 0, 513, 570, 554, 277, 559, 552, 220, 0, 0, 220, 830, 552, 559, 565, 0, 326, 500, 277, 548, 0, 724, 0, 496]}, but is not installed. Consider installing fontTools if you encounter encoding problems.\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.305941+00:00\", \"level\": \"WARNING\", \"logger\": \"pypdf._cmap\", \"message\": \"fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/FirstChar': 32, '/Subtype': '/Type1', '/BaseFont': '/LKGGEV+HelveticaWorld-Regular', '/FontDescriptor': IndirectObject(144, 0, 128959662320848), '/Type': '/Font', '/Encoding': '/WinAnsiEncoding', '/LastChar': 121, '/Widths': [244, 0, 355, 0, 0, 0, 0, 0, 0, 0, 0, 586, 0, 333, 278, 0, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 0, 0, 0, 0, 0, 868, 667, 0, 0, 0, 0, 598, 771, 0, 258, 0, 0, 0, 0, 731, 0, 646, 0, 714, 662, 0, 716, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 549, 0, 513, 570, 554, 277, 559, 552, 220, 0, 0, 220, 830, 552, 559, 565, 0, 326, 500, 277, 548, 0, 724, 0, 496]}, but is not installed. Consider installing fontTools if you encounter encoding problems.\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.312005+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.rag.knowledge_base\", \"message\": \"RAG: 8 documento(s) carregado(s) na base de conhecimento.\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.320593+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.rag.retriever\", \"message\": \"RAG: 44 chunk(s) indexado(s) de 8 documento(s).\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.320708+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.rag.service\", \"message\": \"RAG: base indexada (8 documentos, 44 chunks).\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.321588+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.rag.service\", \"message\": \"rag_chat mode=offline asset=MTR-F01 sources=3 question=O que causa desgaste de rolamento?\", \"asset_tag\": \"MTR-F01\", \"event\": \"rag_chat\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.321725+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.volt\", \"message\": \"volt_interaction step=aguardando_sintoma asset=MTR-F01 symptom=- decision=dialogo\", \"asset_tag\": \"MTR-F01\", \"actor\": \"admin\", \"event\": \"volt_interaction\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:48.323197+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/message\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 412.81, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"1b61f8d49cdb4d50baef01e17bca412f\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:49.308688+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/greeting\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.57, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"280a6ea00e9d4215a2c2f5b4cf857755\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:49.316903+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/hierarchy\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 10.43, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"082ee639d1574437b7a12af1cfa46f72\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:49.334326+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 13.1, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"9110d19716df4574816c8d48597ce2a0\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:49.335534+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/me\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 6.71, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"07c1139a1c15497f86dab96dd7728365\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:49.337145+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/work-orders\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 11.64, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"c74e9f93f5d047a6a2e2686ac8998219\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:50.651959+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.37, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"64b835f784994228b8b966343fd4a5f2\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:53.243725+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.volt\", \"message\": \"volt_interaction step=aguardando_sintoma asset=MTR-F01 symptom=- decision=dialogo\", \"asset_tag\": \"MTR-F01\", \"actor\": \"admin\", \"event\": \"volt_interaction\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:53.244480+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/message\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 4.79, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"97bbb61f0f854efdb2cf5f5c33656484\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:53.964656+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/message\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 1.79, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"ab20070b054e448cba718139a481f7d2\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:55.289066+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/greeting\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.69, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"eb16ed2e52954f26bd8823d023e11712\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:55.317223+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/hierarchy\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 30.56, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"463ebdeb66fc437aba20f6616c23100a\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:55.318689+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/me\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 19.89, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"15ddbc14663d4a93afc10637f32a66a1\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:55.319947+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/work-orders\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 24.65, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"666325b13737412eafa2ced8331cf0cd\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:26:55.328684+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 21.41, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"43cf7db431a84a84bf89507ca5e22c26\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:05.902101+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.volt\", \"message\": \"volt_interaction step=aguardando_ativo asset=MTR-F01 symptom=- decision=dialogo\", \"asset_tag\": \"MTR-F01\", \"actor\": \"admin\", \"event\": \"volt_interaction\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:05.903231+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/volt/message\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 6.68, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"003b25b325d6469e92a031216633802f\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:00.136779+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/status\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 1.68, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"32256cc7c8284e7cabfefe73039ac6ba\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:00.148879+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 2.21, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"7d231fa85ea44654a888d7e07ee899af\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:00.150098+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/hierarchy\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 17.05, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"63fee03ab4fd42e38245f28acc466da7\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:00.151030+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 13.58, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"f19fb3d637fc4fbeb96f49a42ded6746\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:00.152196+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/me\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 10.57, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"dccc6d7f1a434f808b3402a4486bd602\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.860501+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 23.44, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"444cc2e1a1be4586a40021f53ed2ae5b\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.861308+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/assets/MTR-F01\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 26.47, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"509eb1f4926c441c97d7dbd411a77ab2\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.861681+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/assets\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 25.45, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"6331469ea0c04310a98029c2f464ff9c\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.865866+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/hierarchy\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 32.66, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"35cff43823a348aaa422cc0e38987293\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.871403+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/me\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 30.73, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"52e3745e6d4f4381a71e9286fbfe62b3\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.903944+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry/MTR-F01/latest\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 20.39, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"646854277dd94a76b5d80c4f3e28c271\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.905022+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 19.79, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"51e3b633b99044f694202e2cdb08b9b4\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.919975+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 28.46, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"3dcd21273d424de3ac86921d7c42da71\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.920931+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 32.05, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"9d972235dd6c4518bb9688aef042803a\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.922093+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 30.88, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"24c275f494b94c5ca6f4a5e72a65fe28\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.923846+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/rul/MTR-F01\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 36.79, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"be942c23e561481e8b1f242e3c230d5a\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.938669+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 25.25, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"d85ca52c883f41259404210834063859\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.947295+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 15.97, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"c0f34c521a7d416dbd86f440031ff45b\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.949151+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/fault/predict\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 6.11, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"15693fd556e847ab8fb057f0299ef36d\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.951293+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 37.75, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"5ed4903ff8894f35b35e75ff624d9d0b\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.952565+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/alerts\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 12.7, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"c6fdb2fd9e2c44cb98e9b3888d82ba81\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.955119+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/anomaly/predict\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 13.63, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"7cb391923f104586ab53fe35dc556138\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:03.957485+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/baseline/predict\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 15.62, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"613fe400687444869f5dd992ea77ef2e\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:04.215322+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/assets\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 4.87, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"378357d4532149ee8e2e90062d2c010a\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:05.030088+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: janela normal confirmada necessaria asset=MTR-001\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:09.599128+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.43, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"07e8cb7a335645daa86684dcd61cf739\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.679758+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health/ready\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 4.1, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"c6568a61377d48a882f447905dcdaaec\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.682688+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.25, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"650262047ecd426f86ccb9166c58cd11\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.687664+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/health/ready\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 3.35, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"3f1ee0db51c24efd8c0e7f151f82ef22\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.689675+00:00\", \"level\": \"WARNING\", \"logger\": \"forzy.rbac\", \"message\": \"rbac_denied actor=anonymous role=viewer required=admin\", \"actor\": \"anonymous\", \"event\": \"rbac_denied\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.689915+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/users\", \"method\": \"GET\", \"status_code\": 403, \"duration_ms\": 0.44, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"4c9c23625b14461d891340cfd39a5376\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.691818+00:00\", \"level\": \"WARNING\", \"logger\": \"forzy.rbac\", \"message\": \"acesso anonimo recusado\", \"actor\": \"anonymous\", \"event\": \"auth_required\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.691988+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/baseline/predict\", \"method\": \"POST\", \"status_code\": 401, \"duration_ms\": 0.54, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"4872ec0611ac4f2b901b1b8ac88bca7b\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.760320+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/login\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 63.24, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"fe972971c7224ea6aa6485a128a0647e\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.819774+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/auth/login\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 53.62, \"actor\": \"anonymous\", \"event\": \"http_request\", \"request_id\": \"a4c7f8c905e6435088385bfcee3a2f60\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.825393+00:00\", \"level\": \"WARNING\", \"logger\": \"forzy.rbac\", \"message\": \"rbac_denied actor=viewer role=viewer required=admin\", \"actor\": \"viewer\", \"event\": \"rbac_denied\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.825596+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/users\", \"method\": \"GET\", \"status_code\": 403, \"duration_ms\": 0.6, \"actor\": \"viewer\", \"event\": \"http_request\", \"request_id\": \"4174842532474939b60a808f7d9b667c\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.830152+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/users\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 3.08, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"5b02263a957541f2bdb781cfde5961dd\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.835612+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/assets/MTR-F01\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 3.74, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"a8b884ce176c402bbe33d197f88a2110\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.839825+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry/MTR-F01/latest\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 2.44, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"e07291dbf1e744489435fded134e45f8\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.847281+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/telemetry/MTR-001/latest\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 5.85, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"05befb905ede4cf4a585de11ef5bb579\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.849585+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/status\", \"method\": \"GET\", \"status_code\": 200, \"duration_ms\": 0.26, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"f28bb6c2071548299d6183ad695164aa\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.853903+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/baseline/predict\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 2.88, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"81ce82b35bbf4c2f86c99b2718ea3657\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.860224+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/train\", \"method\": \"POST\", \"status_code\": 422, \"duration_ms\": 2.28, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"38c77c324cf444f9be3514567270a84f\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.886849+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ML: classificador de falha carregado (simulado)\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.911922+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.ml.service\", \"message\": \"ml_prediction model=fault asset=MTR-001 fault=normal conf=0.998\", \"asset_tag\": \"MTR-001\", \"event\": \"ml_prediction\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.913085+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/ml/fault/predict\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 48.29, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"f43bd67d689f44d18264cf751b097f8d\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.928851+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.rag.service\", \"message\": \"rag_chat mode=offline asset=MTR-F01 sources=3 question=O que causa desgaste de rolamento?\", \"asset_tag\": \"MTR-F01\", \"event\": \"rag_chat\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.930163+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/rag/chat\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 12.42, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"9fef60173f1443f5b00973ffcf00ba2d\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.936525+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.rag.service\", \"message\": \"rag_chat mode=offline asset=- sources=0 question=Qual a pressão de operação do óleo hidráulico da prensa?\", \"asset_tag\": null, \"event\": \"rag_chat\"}\nbackend-1  | {\"timestamp\": \"2026-11-20T02:27:10.937038+00:00\", \"level\": \"INFO\", \"logger\": \"forzy.governance.audit\", \"message\": \"http_request\", \"path\": \"/api/v1/rag/chat\", \"method\": \"POST\", \"status_code\": 200, \"duration_ms\": 2.3, \"actor\": \"admin\", \"event\": \"http_request\", \"request_id\": \"c1906ca46e7d456a8095eadcefefab95\"}"
+  },
+  "passed": true,
+  "runtime_validated": true,
+  "api_runtime": "Distributable backend container; no host API or source mount",
+  "no_backend_source_mount": true,
+  "backend_image": {
+    "exit_code": 0,
+    "output": "sha256:951f37e46e3de98e1391e9ca3aa5a3b21d2f33b2bc3b7e0348817736e9b3dc8b"
+  },
+  "source_hashes_match": true,
+  "source_hashes": {
+    "app/main.py": "9c09e841b676081b9d1f691d7549ba72066f53717e85f3bd84f899d992969fce",
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/core/config.py": "ec5edb6bfa7c5893cfb05a8e78208f0741e1446ac9fbcb0fd5c9cc34912918b5",
+    "app/core/deps.py": "e0f709c045416e61001aba140306abab644d8755587dc0e6c853cc07c827f86f",
+    "app/core/logging.py": "d7331009579131c2a2ff4323cf689384eacbdf70ab2b5580048129a5ac0e9759",
+    "app/core/notify.py": "c072118d9a3354154e7ebb0495f24f0d4edc80b2223ec46414a67dbc9391955d",
+    "app/core/rbac.py": "bd92efb1a625e54b30d5734f5d08f8337aafc0cd3bcf06338c16fd23ca45379a",
+    "app/core/security.py": "67519b023c7705e0b8aeb144afd03b01c2b72c32c5ae1eab0370b1a6fffc2a5d",
+    "app/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/infra/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/schemas/common.py": "f0d12dde9ccc9345322bbc4b411d0640f23c27bb23f96beae263f81cd3288caa",
+    "app/schemas/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/scripts/evaluate_serving.py": "ae7fa7c60c2d98c838aa588d08a9554c0ea6c2943fa197f382334dbb346b1078",
+    "app/scripts/import_history.py": "190bf30efdb7eef4a93c5311a0bc56fddec0a78aa787b315879f2e25f0ab86d8",
+    "app/scripts/seed.py": "994efb0e05700b00cc18f2631070b3ec40ddda633e89f59f8a2f0cd73d6218aa",
+    "app/scripts/train_shipped_models.py": "62e446eccfaafdbfdb4477fac63f75162b9713e1fafe5add632420a74b9d3b9a",
+    "app/scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/alerts/evaluator.py": "861cae84b3e1069803e5427a99591df558da8378ea5ff205cb15858d5666f086",
+    "app/modules/alerts/models.py": "b5a5428663e8ccd01089ab1875e7c1b360fb425fa1f6da8aa796ac14d5d8c5f1",
+    "app/modules/alerts/repository.py": "060a7bd767edba9ea73a65c269fe1087783137f9c6d5ad33f7627e3234c79688",
+    "app/modules/alerts/router.py": "62cd9c0d09e0a3f308ce5223d0ef049b34e299f1c3d2b8f7dba65c07db923d46",
+    "app/modules/alerts/schemas.py": "ba8e0b46e3535b79b2ad2cbcc100327feb320e6718f4771410f13719d49eadde",
+    "app/modules/alerts/service.py": "aa8ac89ce7a2280a648c0e449edaa43eca336d18e3dcf48189d71b4f944673f8",
+    "app/modules/alerts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/assets/models.py": "cf365e4cbec2b3741a3c16c0890b03ad38a6426f9f9fe4cca82730657393b3d3",
+    "app/modules/assets/repository.py": "c1819db83fbdb10db1d03b7a8ae1e43db8fb482de5ff04673df6f388d57fccf3",
+    "app/modules/assets/router.py": "f8387d589f8808316dd1ec9ad8b87c201c45be7b9ee3fb48fa53f9fd1d743d28",
+    "app/modules/assets/schemas.py": "3f9511f8fd52f62a3cf77cb61b968b992ee89967d189dc3a1c734aa43d0afb60",
+    "app/modules/assets/service.py": "7ef688c494e9df6257dd5393cf01b92d36a3ce1575f3bd6426b4866b1d477382",
+    "app/modules/assets/smart_pdf.py": "7fea0ab27d226f46995a9e90f0cf911be64f2d4bdd57ef714575e4b5afaa864c",
+    "app/modules/assets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/auth/models.py": "ec530a7c0dd7c02fb1432f65650360963d4225fb5ce425c217ce3d9526e4872c",
+    "app/modules/auth/repository.py": "1abeda7251aa7f7d0d4153b30674cdf5e2ce8d8a729a1933e70302261c3ab528",
+    "app/modules/auth/router.py": "63fa710c406237de62db7fd09a89b73cf1effa989d36bb4b8c6e4f3febef47b2",
+    "app/modules/auth/schemas.py": "66a09c7150564f0b0f4230fbd7cb829e39ea958ff0f01f144573170905ca0dce",
+    "app/modules/auth/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/automation/router.py": "8bd1554b6d1b6d9c6728c73d625f54b9329466c15addca464af3d750cdc7b750",
+    "app/modules/automation/schemas.py": "478334acd3796361817bb32dfc8e454741d339613e14fdd45582913a5a87723a",
+    "app/modules/automation/service.py": "25e8aa27627f14b68167cefff285dfd1841112d643a79270844b73c115fe500f",
+    "app/modules/automation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/governance/middleware.py": "9223c31337c7e4c9cc8cfb9028a992f8068a4de68dfdb61a9aee04898e23e547",
+    "app/modules/governance/models.py": "60fa1114b3643d26a8e33ae15a30438e9002aaf5905e974ba3ee8d1f15889a28",
+    "app/modules/governance/policy.py": "32476e0f1b8e1f6487b51adc61122a936ec13fa84548c22b8bbe1febf859a41f",
+    "app/modules/governance/repository.py": "320746b7cdb560681efb6a3f55893a72250f594a290dc34823275e2dafa7235c",
+    "app/modules/governance/router.py": "6709be1247c2a685ad53b4ea4448f294973c01bc219a41ba64d730fb93adf00c",
+    "app/modules/governance/schemas.py": "7597e3578d52a68e1defa1bd8d1f9d4be7398231fe06b4bc9359a93318c5157f",
+    "app/modules/governance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/ml/models.py": "fe5024317320ad4a3d39198931dfc630751fdea9125073938413aa9891e68710",
+    "app/modules/ml/repository.py": "328ef8e2b5d0c288497c9083211b5f84b3e84ba89b3db3ad7f2e9c10bb8b27e6",
+    "app/modules/ml/router.py": "aca7715e1dec3324b1c734b483bfe071e1f851f0d8e7bf9544cda0e2acc80cc2",
+    "app/modules/ml/schemas.py": "6b76f00bd633f45214d1b19771d96699006c77fa650c62fcfb9dffe1536ce449",
+    "app/modules/ml/service.py": "dc77530c1b5b7c0256d6ef3907a506dddf01c42e57c4acc6013457bfb41fb36e",
+    "app/modules/ml/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/rag/chunking.py": "12c101335cdb085094689bbff2c9fd0d156c067177cbca33e26fefc3dc55d892",
+    "app/modules/rag/knowledge_base.py": "e31e7e9a3f4cab78ab4e364225533b3ef31abe8a3e21a363d1b7288870a34d3d",
+    "app/modules/rag/llm.py": "cea419de8e675fd4c189512fd8e13f55cc91d61aeac97591d7830497f252901a",
+    "app/modules/rag/prompts.py": "5ea72725fb2fc1bb52acaa023c274a72fcf1a8bfe8f4e14d669c1298a256c628",
+    "app/modules/rag/retriever.py": "f77891bb06766f82ddb7105ec8f53297c62dce5f404c3a865529ce7793d673be",
+    "app/modules/rag/router.py": "36c315c1bc7a6dfd529b28107d5c314c8e70c68279870521ec687bb3f2139b4f",
+    "app/modules/rag/schemas.py": "298ed4ec9f586fd025ad1fa8ca6e9207dd609bfbb58c2c2303b6c5c8274d1fe1",
+    "app/modules/rag/service.py": "498263ce73c11b63769eeda1adb978c22a6dc94f5a7fe61b95cb0a4e958562bb",
+    "app/modules/rag/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/telemetry/demo_sim.py": "967214dd223c15b51224e94ce85c1a1569c7a752202f8970ea135b0ff28ae090",
+    "app/modules/telemetry/external.py": "a017c8a286efdfa3457475e6ea2d950ffe5a9cdcadb3beb432bdfe954a81c647",
+    "app/modules/telemetry/ingestion.py": "f3f6bb1f949e360c6ccd1aaca377acd50ddfda58bf3a46e0fb41da4665f07587",
+    "app/modules/telemetry/motor_model.py": "414ba5f3c3ecd28d7e19826fb4a8d0ca3c4cfd009a53ad07e96fabab7e53d75d",
+    "app/modules/telemetry/processing.py": "012946da51a3530ed8491d09445e7f3b18373c07e9644e8c33550f891e5c0e45",
+    "app/modules/telemetry/repository.py": "69577faa2163077e0e233920e0e7db0d56a8a2cfb12383b395d7950f3f507308",
+    "app/modules/telemetry/router.py": "de7d1bc46e852cfdf43af875000b4222204a16e73c3691f39072768da7ca1d16",
+    "app/modules/telemetry/schemas.py": "dcaca6d7e9ad910eac20d0cd161ecb8cb72358d306d7c7936db29311205bc09c",
+    "app/modules/telemetry/service.py": "66402167bc98c6109225f6d11e8b11e0f32c7dbdfdec6780e5c2d537d2866f33",
+    "app/modules/telemetry/stream.py": "a8fb323e76de394c1854a317d46562026b0417a49d422db0a38f96704e22c3e6",
+    "app/modules/telemetry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/vision/plate_ocr.py": "034d3b45adaaa63b3ff188ec2c7f3b7e5977bdffa95beaba303ec0a9faa7d76e",
+    "app/modules/vision/router.py": "8e403c26c194f6790580a4d91705e5ffe0231a9bd1c31d96d4f8b1990554e9ac",
+    "app/modules/vision/schemas.py": "f5e46f3c0719299430e1701812824d0d75ebe6411e1d4b798453813febc28601",
+    "app/modules/vision/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/modules/volt/agent.py": "d7aab808eaae1072c46e31a7d8f99aaf376801fd21129c7c1824e343e63bf714",
+    "app/modules/volt/diagnosis.py": "0dc5579e364b14a6ad737530c43931d776dc6e7c3289c5433959e4eb0a4fbee9",
+    "app/modules/volt/history.py": "d036629e503b76ceaffd351aa3b92a02a46ec51ef73c6746c440791a2645fef0",
+    "app/modules/volt/lookup.py": "53bb639b010e9890e9c46b45812333dffe50dec358ef9ed98b6d271a72ba74c9",
+    "app/modules/volt/models.py": "e088dae4b7fc1a387a4a4e75016de6c9af0bf29a447f0b46879c2b7c18fa1ac0",
+    "app/modules/volt/nlu.py": "ff0c46d621fbecc2cd7d86b0ea923c9329a6942935aa2d4cfab6c9c1a8be7d02",
+    "app/modules/volt/repository.py": "aa1e1aaf78c5ab54861a321dbfa7590ab6011540facdb1eb24df3c84a8e09949",
+    "app/modules/volt/router.py": "6d0343b5c7a84d1f32e5fabdc5cd55de729e2afe77bbb37200799b033f4bb0ce",
+    "app/modules/volt/schemas.py": "fbe892a48b53eae1548121905b2767261ff0fa4a4e4fcaa5b0a085d09000dc3b",
+    "app/modules/volt/service.py": "d9b9fbf4dd49bdc3e2c6b2fbf311145f4a915f96b6f7461a6d8420876ad9b52f",
+    "app/modules/volt/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/infra/db/base.py": "d45af7c23ea85bf3028774de6e2d1d334db09a1625f1a8778ba866276ecdcdd8",
+    "app/infra/db/timescale.py": "03615eab9448c7149fa2284b22bafd3bfa226418afe1484edf612cbf1971d20d",
+    "app/infra/db/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/infra/mqtt/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/infra/opcua_client/client.py": "2b5ec422125627e7f864bebcef31e18368f00dc54c8f0050cc08daf4155a8c80",
+    "app/infra/opcua_client/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/infra/vector_store/embeddings.py": "0b563a11cfcdc22c70d9c0af92cedde900edae6344301ade73e1a0e2209afc54",
+    "app/infra/vector_store/store.py": "6330cec03cd17f6889f60ac4d7e2ef94487ddf84dc655817ad1b8d4a15368a80",
+    "app/infra/vector_store/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "start.sh": "57eb02517b90df80936e7abd85dba8621c4a6147551d93ec5f14a3c879553199",
+    "pyproject.toml": "7ef3fa850f462689ec043976e10ae7959cec19ca511835e5df5ef4ce6e593c93",
+    "requirements.lock": "b469562bcb203c4549ca0339c4ccf0a1a4ecc41dece4e8c1e3743251944523f6"
+  },
+  "container_readiness": {
+    "exit_code": 0,
+    "output": "{\"ready\":true,\"checks\":{\"catalog\":\"ok\",\"timeseries\":\"ok\"}}"
+  },
+  "frontend_http": {
+    "status": 200,
+    "next_app_shell_present": true
+  },
+  "browser_checks": {
+    "five_routes": true,
+    "no_errors": true,
+    "container_origin": true,
+    "container_environment": true,
+    "login_validated": true,
+    "captured_after_container_start": true
+  },
+  "distributable_image_validated": true
+}

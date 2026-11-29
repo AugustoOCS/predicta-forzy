@@ -1,0 +1,221 @@
+{
+  "protocol": "Exploratory fixed questions; threshold .20 unchanged; top_k=4; not expert-labelled benchmark or LLM evaluation",
+  "positive_document_hit_rate": 0.8333333333333334,
+  "positive_content_hit_rate": 0.8333333333333334,
+  "unsupported_abstention_rate": 1.0,
+  "cases": [
+    {
+      "question": "O que causa desgaste de rolamento?",
+      "asset_tag": "MTR-001",
+      "expected_documents": [
+        "troubleshooting-falhas",
+        "rolamentos-e-lubrificacao"
+      ],
+      "required_content": [
+        "lubrific"
+      ],
+      "retrieved": [
+        "troubleshooting-falhas",
+        "rolamentos-e-lubrificacao",
+        "rolamentos-e-lubrificacao"
+      ],
+      "scores": [
+        0.3016,
+        0.2426,
+        0.21
+      ],
+      "document_hit": true,
+      "content_hit": true,
+      "abstained": false
+    },
+    {
+      "question": "Como corrigir desbalanceamento do rotor?",
+      "asset_tag": "MTR-001",
+      "expected_documents": [
+        "troubleshooting-falhas"
+      ],
+      "required_content": [
+        "balanceamento"
+      ],
+      "retrieved": [],
+      "scores": [],
+      "document_hit": false,
+      "content_hit": false,
+      "abstained": true
+    },
+    {
+      "question": "Posso misturar graxas de bases incompativeis?",
+      "asset_tag": "MTR-F01",
+      "expected_documents": [
+        "rolamentos-e-lubrificacao"
+      ],
+      "required_content": [
+        "nao misturar"
+      ],
+      "retrieved": [
+        "plano-manutencao",
+        "rolamentos-e-lubrificacao"
+      ],
+      "scores": [
+        0.2703,
+        0.2061
+      ],
+      "document_hit": true,
+      "content_hit": true,
+      "abstained": false
+    },
+    {
+      "question": "O que significa BPFO na pista externa do rolamento?",
+      "asset_tag": "MTR-F01",
+      "expected_documents": [
+        "rolamentos-e-lubrificacao"
+      ],
+      "required_content": [
+        "pista externa"
+      ],
+      "retrieved": [
+        "rolamentos-e-lubrificacao",
+        "diagnostico-eletrico-mcsa",
+        "rolamentos-e-lubrificacao",
+        "troubleshooting-falhas"
+      ],
+      "scores": [
+        0.2573,
+        0.2473,
+        0.2341,
+        0.2215
+      ],
+      "document_hit": true,
+      "content_hit": true,
+      "abstained": false
+    },
+    {
+      "question": "Qual a zona de severidade da velocidade RMS de vibracao?",
+      "asset_tag": "MTR-F01",
+      "expected_documents": [
+        "guia-vibracao-iso-10816"
+      ],
+      "required_content": [
+        "zona"
+      ],
+      "retrieved": [
+        "guia-vibracao-iso-10816",
+        "guia-vibracao-iso-10816",
+        "guia-vibracao-iso-10816",
+        "motor-weg-w22-caracteristicas"
+      ],
+      "scores": [
+        0.3285,
+        0.282,
+        0.2487,
+        0.2466
+      ],
+      "document_hit": true,
+      "content_hit": true,
+      "abstained": false
+    },
+    {
+      "question": "Qual a corrente nominal do motor MTR-001?",
+      "asset_tag": "MTR-001",
+      "expected_documents": [
+        "manual-motor-mtr-001"
+      ],
+      "required_content": [
+        "25,4"
+      ],
+      "retrieved": [
+        "manual-motor-mtr-001",
+        "diagnostico-eletrico-mcsa",
+        "motor-weg-w22-caracteristicas",
+        "motor-weg-w22-caracteristicas"
+      ],
+      "scores": [
+        0.3683,
+        0.2649,
+        0.2577,
+        0.2516
+      ],
+      "document_hit": true,
+      "content_hit": true,
+      "abstained": false
+    },
+    {
+      "question": "Quais cuidados de segurança devo tomar antes de inspecionar o mancal?",
+      "asset_tag": "MTR-F01",
+      "expected_documents": [],
+      "required_content": [],
+      "retrieved": [],
+      "scores": [],
+      "document_hit": null,
+      "content_hit": null,
+      "abstained": true
+    },
+    {
+      "question": "Qual a pressao de operacao do oleo hidraulico da prensa?",
+      "asset_tag": null,
+      "expected_documents": [],
+      "required_content": [],
+      "retrieved": [],
+      "scores": [],
+      "document_hit": null,
+      "content_hit": null,
+      "abstained": true
+    },
+    {
+      "question": "Qual o faturamento da Forzy em 2025?",
+      "asset_tag": null,
+      "expected_documents": [],
+      "required_content": [],
+      "retrieved": [],
+      "scores": [],
+      "document_hit": null,
+      "content_hit": null,
+      "abstained": true
+    },
+    {
+      "question": "Qual o codigo de compra do rolamento do MTR-F02?",
+      "asset_tag": "MTR-F02",
+      "expected_documents": [],
+      "required_content": [],
+      "retrieved": [],
+      "scores": [],
+      "document_hit": null,
+      "content_hit": null,
+      "abstained": true
+    }
+  ],
+  "corpus": [
+    {
+      "path": "backend/app/modules/rag/corpus/diagnostico-eletrico-mcsa.md",
+      "sha256": "cd629d60eaf910ab99faa9f29e9314b1b422500269340982e6fcb06997037c43"
+    },
+    {
+      "path": "backend/app/modules/rag/corpus/guia-vibracao-iso-10816.md",
+      "sha256": "72a69808e801b50143c0c6c5f1f959d664c78ce13ff1c0226cfc4fd83d6edbc7"
+    },
+    {
+      "path": "backend/app/modules/rag/corpus/manual-motor-mtr-001.md",
+      "sha256": "f1f521477dcd5eb53811fda0fece0521b1daccb55d2c928edd358bf0553058d5"
+    },
+    {
+      "path": "backend/app/modules/rag/corpus/metadata.json",
+      "sha256": "176f28e020720239751701130727875e88a9d974f279305ed8cdd71614378346"
+    },
+    {
+      "path": "backend/app/modules/rag/corpus/motor-weg-w22-caracteristicas.md",
+      "sha256": "3996bad81ce7c93889f94ef710ad27918cbbce6f9c90f8fc9b215b251356f8f7"
+    },
+    {
+      "path": "backend/app/modules/rag/corpus/plano-manutencao.md",
+      "sha256": "e5bf7aaf880dd71f16a416649cdaccdce52e61c6b6227e1908fb9ae273225180"
+    },
+    {
+      "path": "backend/app/modules/rag/corpus/rolamentos-e-lubrificacao.md",
+      "sha256": "7efee1ee5c938e665a94e8fb19fee755f88beae425ad32491ee903dfc92640c1"
+    },
+    {
+      "path": "backend/app/modules/rag/corpus/troubleshooting-falhas.md",
+      "sha256": "84af6a1613df3daae0aec3a550ce484fd224dd39b877f75b9cfa06e144b36875"
+    }
+  ]
+}

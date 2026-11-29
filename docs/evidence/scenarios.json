@@ -1,0 +1,142 @@
+{
+  "executed_at": "2026-11-20T01:59:04.458069+00:00",
+  "environment": "ASGI + SQLite em memória; sem LLM; telemetria de teste SIMULADA, inclusive MTR-F01; não representa nova coleta real",
+  "scenarios": [
+    {
+      "name": "falha",
+      "input": {
+        "message": "O MTR-001 apresenta falha de rolamento ou vibração elevada? O que verificar?",
+        "asset_tag": "MTR-001"
+      },
+      "http_status": 200,
+      "output": {
+        "answer": "Com base na documentação técnica do Predicta:\n\n[Motor WEG W22 - Caracteristicas Tecnicas da Linha]\n## Relacao com o gemeo digital As seis variaveis monitoradas (tensao, corrente, temperatura, rotacao, vibracao em velocidade e em aceleracao) refletem diretamente estas caracteristicas: corrente x fator de servico/carga, temperatura x classe termica, rotacao x escorregamento, e vibracao x estado mecanico. Desvios sustentados devem ser interpretados a luz dos dados de placa do MTR-001.\n\n[Plano de Manutencao - Motores Eletricos Industriais]\n# Plano de Manutencao - Motores Eletricos Industriais ## Estrategia de manutencao O Predicta apoia a transicao de uma manutencao corretiva ou baseada em calendario para uma manutencao **preditiva**, orientada pela condicao real do ativo (telemetria, deteccao de anomalia e estimativa de RUL). ## Inspecoes periodicas | Intervalo | Atividade | |---|---| | Diario | Conferir alertas e tendencias no painel do ativo | | Semanal | Inspecao visual, ruido, aquecimento e limpeza externa | | Mensal | Verificar aperto de conexoes eletricas e fixacao da base | | Semestral | Avaliar rolamentos, alinhamento e...\n\nContexto do ativo:\nAtivo: MTR-001\nÚltimas leituras registradas (conferir horário de coleta): Temperatura=55.2 °C (coleta: 2026-11-20T01:59:03.458069); Vibracao_Aceleracao_RMS=2.1 g (coleta: 2026-11-20T01:59:03.458069); Vibracao_Velocidade_RMS=6.901000000000001 mm/s (coleta: 2026-11-20T01:59:03.458069)\nAlertas ativos: nenhum\nBaseline: {\"ready\":false,\"available\":false,\"asset_tag\":\"MTR-001\",\"score\":null,\"decision\":null,\"model_version\":null}\nAnomalia: {\"ready\":false,\"available\":false,\"asset_tag\":\"MTR-001\",\"reconstruction_error\":null,\"threshold\":null,\"is_anomaly\":null,\"model_version\":null}\nClassificador de falhas: {\"ready\":true,\"available\":true,\"asset_tag\":\"MTR-001\",\"fault\":\"bearing_wear\",\"confidence\":0.869,\"simulated\":true,\"note\":\"Treinado em dado simulado (motor de demonstracao).\"}\nRUL estimado: 7.3 dias (Momento de parada por tendencia de vibracao ate 7.1 mm/s (limiar do motor + plano do fabricante).)\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [
+          {
+            "document_id": "motor-weg-w22-caracteristicas",
+            "document_title": "Motor WEG W22 - Caracteristicas Tecnicas da Linha",
+            "snippet": "## Relacao com o gemeo digital As seis variaveis monitoradas (tensao, corrente, temperatura, rotacao, vibracao em velocidade e em aceleracao) refletem diretamente estas caracteristicas: corrente x fator de servico/carga,...",
+            "score": 0.2947
+          },
+          {
+            "document_id": "plano-manutencao",
+            "document_title": "Plano de Manutencao - Motores Eletricos Industriais",
+            "snippet": "# Plano de Manutencao - Motores Eletricos Industriais ## Estrategia de manutencao O Predicta apoia a transicao de uma manutencao corretiva ou baseada em calendario para uma manutencao **preditiva**, orientada pela condic...",
+            "score": 0.2861
+          },
+          {
+            "document_id": "troubleshooting-falhas",
+            "document_title": "Troubleshooting - Falhas Comuns em Motores Eletricos",
+            "snippet": "**Causas provaveis** - Lubrificacao inadequada ou contaminacao do lubrificante. - Fim da vida util do rolamento; cargas axiais excessivas. - Corrente eletrica de eixo (descargas pelo rolamento). **Acao recomendada** - Co...",
+            "score": 0.2654
+          },
+          {
+            "document_id": "rolamentos-e-lubrificacao",
+            "document_title": "Rolamentos e Lubrificacao - Guia Detalhado",
+            "snippet": "## Estagios da degradacao 1. **Incipiente**: micro-defeito; energia so em altas frequencias (envelope). 2. **Intermediario**: aceleracao RMS sobe de forma consistente; ruido audivel. 3. **Avancado**: velocidade RMS cresc...",
+            "score": 0.2561
+          },
+          {
+            "document_id": "troubleshooting-falhas",
+            "document_title": "Troubleshooting - Falhas Comuns em Motores Eletricos",
+            "snippet": "# Troubleshooting - Falhas Comuns em Motores Eletricos Guia de diagnostico das falhas mais frequentes em motores de inducao, com sintomas observaveis na telemetria do Predicta e acoes recomendadas. ## Desgaste de rolamen...",
+            "score": 0.25
+          },
+          {
+            "document_id": "manual-motor-mtr-001",
+            "document_title": "Manual de Operacao - Motor MTR-001 (WEG W22 IR3 Premium)",
+            "snippet": "# Manual de Operacao - Motor MTR-001 (WEG W22 IR3 Premium) ## Identificacao do ativo O MTR-001 e um motor eletrico de inducao trifasico WEG W22 IR3 Premium, instalado na Sala de Bombas da Planta Sao Paulo. E o ativo de r...",
+            "score": 0.2132
+          }
+        ],
+        "asset_tag": "MTR-001",
+        "used_asset_context": true
+      }
+    },
+    {
+      "name": "operacao_documentacao",
+      "input": {
+        "message": "A vibração atual do motor está dentro do limite da norma ISO 10816? O que a norma recomenda?",
+        "asset_tag": "MTR-F01"
+      },
+      "http_status": 200,
+      "output": {
+        "answer": "Com base na documentação técnica do Predicta:\n\n[Guia de Vibracao - DIN ISO 10816 / 20816]\n# Guia de Vibracao - DIN ISO 10816 / 20816 ## Objetivo Este guia resume como interpretar a severidade de vibracao de motores eletricos industriais a partir da velocidade RMS (mm/s), conforme a norma DIN ISO 10816/20816. ## Zonas de severidade A norma define quatro zonas de avaliacao para a velocidade de vibracao: | Zona | Faixa tipica (mm/s RMS) | Interpretacao | |---|---|---| | A | ate 1,4 | Maquina nova ou recem-comissionada, condicao otima | | B | 1,4 a 4,5 | Operacao aceitavel para uso continuo de longo prazo | | C | 4,5 a 7,1 | Insatisfatorio - aceitavel apenas por periodo limitado | | D...\n\nContexto do ativo:\nAtivo: MTR-F01\nÚltimas leituras registradas (conferir horário de coleta): Temperatura=32.0 °C (coleta: 2026-11-20T01:59:03.458069); Vibracao_Aceleracao_RMS=0.0 g (coleta: 2026-11-20T01:59:03.458069); Vibracao_Velocidade_RMS=0.031 mm/s (coleta: 2026-11-20T01:59:03.458069)\nAlertas ativos: nenhum\nBaseline: {\"ready\":true,\"available\":true,\"asset_tag\":\"MTR-F01\",\"score\":-0.4422,\"decision\":\"normal\",\"model_version\":\"v20260827043722\"}\nAnomalia: {\"ready\":true,\"available\":true,\"asset_tag\":\"MTR-F01\",\"reconstruction_error\":0.00095,\"threshold\":0.09376,\"is_anomaly\":false,\"model_version\":\"v20260827043722\"}\nClassificador de falhas: {\"ready\":true,\"available\":false,\"asset_tag\":\"MTR-F01\",\"fault\":null,\"confidence\":null,\"simulated\":true,\"note\":\"Classificacao de falha (simulada) so no ativo de demonstracao.\"}\nRUL estimado: 180.0 dias (Momento de parada por inspecao semestral do fabricante (180 dias) (limiar do motor + plano do fabricante).)\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [
+          {
+            "document_id": "guia-vibracao-iso-10816",
+            "document_title": "Guia de Vibracao - DIN ISO 10816 / 20816",
+            "snippet": "# Guia de Vibracao - DIN ISO 10816 / 20816 ## Objetivo Este guia resume como interpretar a severidade de vibracao de motores eletricos industriais a partir da velocidade RMS (mm/s), conforme a norma DIN ISO 10816/20816....",
+            "score": 0.3509
+          }
+        ],
+        "asset_tag": "MTR-F01",
+        "used_asset_context": true
+      }
+    },
+    {
+      "name": "sem_informacao",
+      "input": {
+        "message": "Qual a pressão de operação do óleo hidráulico da prensa?"
+      },
+      "http_status": 200,
+      "output": {
+        "answer": "Não encontrei informação suficiente na base de conhecimento. Não há trecho diretamente relacionado à sua pergunta. Tente reformular com termos mais específicos (ex.: vibração, rolamento, sobrecarga, temperatura).\n\nObservação: resposta gerada em modo offline (sem LLM), de forma extrativa a partir da documentação recuperada. O administrador pode configurar LLM_PROVIDER, LLM_MODEL e a chave correspondente ao provedor para geração. Confirme sempre com a equipe de manutenção antes de qualquer intervenção.",
+        "mode": "offline",
+        "sources": [],
+        "asset_tag": null,
+        "used_asset_context": false
+      }
+    }
+  ],
+  "unknown_asset": [
+    {
+      "message": "Não encontrei o ativo MTR-9999 no sistema. Pode conferir o código na etiqueta do equipamento? Se preferir, posso te transferir agora para o suporte da manutenção.",
+      "state": {
+        "step": "aguardando_ativo",
+        "asset_tag": null,
+        "asset_name": null,
+        "symptom": null,
+        "not_found_attempts": 1,
+        "pending_history": false
+      },
+      "quick_replies": [
+        "Falar com humano"
+      ],
+      "diagnosis": null,
+      "work_order": null,
+      "maintenance_history": [],
+      "handoff": null,
+      "sources": [],
+      "done": false
+    },
+    {
+      "message": "Vou te transferir para um técnico da manutenção com o resumo do atendimento — você não precisa repetir nada. Motivo: ativo mtr-9999 não localizado após conferência.",
+      "state": {
+        "step": "handoff",
+        "asset_tag": "MTR-9999",
+        "asset_name": null,
+        "symptom": null,
+        "not_found_attempts": 2,
+        "pending_history": false
+      },
+      "quick_replies": [],
+      "diagnosis": null,
+      "work_order": null,
+      "maintenance_history": [],
+      "handoff": {
+        "asset_tag": "MTR-9999",
+        "asset_name": null,
+        "symptom": null,
+        "diagnosis": null,
+        "confidence": null,
+        "actions_taken": "Nenhuma ordem de serviço aberta ainda.",
+        "reason": "Ativo MTR-9999 não localizado após conferência."
+      },
+      "sources": [],
+      "done": true
+    }
+  ]
+}

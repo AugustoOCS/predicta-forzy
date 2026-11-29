@@ -1,0 +1,91 @@
+........................................................................ [ 33%]
+........................................................................ [ 67%]
+.........ss.........................................................     [100%]
+============================== warnings summary ===============================
+tests/test_ml.py::test_ml_train_and_status
+tests/test_ml.py::test_per_asset_training_with_partial_sensors
+  C:\Users\vinic\Downloads\CS4GenAI\predicta-forzy\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.11-final-0 _______________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+app\core\config.py                       105      9    91%   17-22, 162, 176, 195
+app\core\deps.py                           5      0   100%
+app\core\logging.py                       26      1    96%   56
+app\core\notify.py                        26      0   100%
+app\core\rbac.py                          71      6    92%   183-197
+app\core\security.py                      23      0   100%
+app\infra\db\base.py                      26      4    85%   73-74, 79-80
+app\infra\db\timescale.py                 45     34    24%   84-138
+app\infra\opcua_client\client.py         102     73    28%   49-61, 68-70, 73-81, 104-110, 114-116, 120-125, 128-138, 141-170
+app\infra\vector_store\embeddings.py      47      3    94%   96, 112, 134
+app\infra\vector_store\store.py           62     22    65%   85-88, 93-95, 103-120, 123-124, 129, 135-138
+app\modules\alerts\evaluator.py          171     86    50%   67-70, 73-78, 83-94, 98-197, 205-224, 254-255, 388-396
+app\modules\alerts\models.py              19      0   100%
+app\modules\alerts\repository.py          70      6    91%   38, 50, 119-129, 147
+app\modules\alerts\router.py              23      2    91%   58-59
+app\modules\alerts\schemas.py             21      0   100%
+app\modules\alerts\service.py             15      3    80%   35-37
+app\modules\assets\models.py              58      0   100%
+app\modules\assets\repository.py          67     17    75%   23, 32-33, 37-38, 46-47, 55-56, 60-61, 66-67, 87, 93, 101, 115
+app\modules\assets\router.py              87     28    68%   81-82, 92-93, 108-109, 124-125, 141-146, 154, 174, 186-187, 202-218
+app\modules\assets\schemas.py            117      0   100%
+app\modules\assets\service.py             81     35    57%   63-67, 80-82, 86-87, 91-92, 98-101, 106-117, 127-129, 136, 142, 146-147, 165-173
+app\modules\assets\smart_pdf.py          232     72    69%   63-66, 78-84, 172, 182-247, 315, 323-325, 330-336
+app\modules\auth\models.py                11      0   100%
+app\modules\auth\repository.py            16      4    75%   19, 23, 26-27
+app\modules\auth\router.py                29      8    72%   22-30, 41-44
+app\modules\auth\schemas.py               23      0   100%
+app\modules\automation\router.py          20      3    85%   35, 41-42
+app\modules\automation\schemas.py         22      0   100%
+app\modules\automation\service.py         48     17    65%   25-29, 91-97, 100-142
+app\modules\governance\middleware.py      55     15    73%   44-49, 87, 92-110
+app\modules\governance\models.py          34      0   100%
+app\modules\governance\policy.py           7      0   100%
+app\modules\governance\repository.py      34      5    85%   20, 23-26, 84-85
+app\modules\governance\router.py          23      4    83%   39, 53, 63, 73
+app\modules\governance\schemas.py         53      0   100%
+app\modules\ml\models.py                  14      0   100%
+app\modules\ml\repository.py              18      3    83%   20-21, 28
+app\modules\ml\router.py                  39      3    92%   33, 51, 121
+app\modules\ml\schemas.py                 75      0   100%
+app\modules\ml\service.py                246     63    74%   100, 175, 202-209, 240-248, 264-275, 310-312, 323, 340, 369, 372, 419-477, 496, 500-502, 516, 520
+app\modules\rag\chunking.py               32      1    97%   28
+app\modules\rag\knowledge_base.py         76     18    76%   47-49, 51, 56-70, 90, 108
+app\modules\rag\llm.py                    78     28    64%   49, 59-75, 105-106, 116-146
+app\modules\rag\prompts.py                14      1    93%   48
+app\modules\rag\retriever.py              54      2    96%   68, 97
+app\modules\rag\router.py                 83     37    55%   47-62, 66-67, 71-106
+app\modules\rag\schemas.py                45      1    98%   34
+app\modules\rag\service.py               114      3    97%   115-116, 179
+app\modules\telemetry\demo_sim.py         92     50    46%   67, 74-75, 87-93, 96-99, 106-111, 114-121, 125-176
+app\modules\telemetry\external.py        101     54    47%   82-88, 91-94, 101-106, 109-116, 120-137, 140-170
+app\modules\telemetry\ingestion.py        30     15    50%   29, 39-49, 52-53, 56-57
+app\modules\telemetry\motor_model.py      44      0   100%
+app\modules\telemetry\processing.py       32      1    97%   53
+app\modules\telemetry\repository.py       35     10    71%   24, 37, 71, 77-91, 107-123, 150
+app\modules\telemetry\router.py           51     21    59%   61-77, 92-106
+app\modules\telemetry\schemas.py          23      0   100%
+app\modules\telemetry\service.py          20      4    80%   37-47, 56-66
+app\modules\telemetry\stream.py           22      2    91%   32-34
+app\modules\vision\plate_ocr.py          355     70    80%   128, 154-160, 441, 574, 601-604, 620, 636, 641, 653-655, 732, 739, 743, 785-792, 802, 805-816, 832-854, 872, 901-924
+app\modules\vision\router.py              24      4    83%   32-34, 48
+app\modules\vision\schemas.py             15      0   100%
+app\modules\volt\agent.py                171     55    68%   252-253, 263, 283-286, 308, 310, 315-320, 328, 385-404, 410, 440-441, 447-478, 481-488, 511-516, 520-521, 525-526
+app\modules\volt\diagnosis.py             60     15    75%   70-77, 93-100, 115
+app\modules\volt\history.py               36      4    89%   37-38, 48, 56
+app\modules\volt\lookup.py               115     30    74%   105, 107, 122, 129-130, 133-137, 219-251, 265-287
+app\modules\volt\models.py                17      0   100%
+app\modules\volt\nlu.py                   33      0   100%
+app\modules\volt\repository.py            22      1    95%   22
+app\modules\volt\router.py                26      1    96%   66
+app\modules\volt\schemas.py               59      0   100%
+app\modules\volt\service.py              228     81    64%   61-62, 191, 202-206, 220, 226, 237-265, 275, 288-304, 306, 308, 342-364, 397, 413-415, 441-448, 459-479, 500-511, 541-550, 561-563
+app\schemas\common.py                      9      0   100%
+--------------------------------------------------------------------
+TOTAL                                   4382   1035    76%
+210 passed, 2 skipped, 2 warnings in 20.25s
