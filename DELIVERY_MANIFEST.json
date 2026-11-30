@@ -1809,8 +1809,8 @@
     },
     {
       "path": "output/pdf/Predicta_Documentacao_Final_Sprint4.pdf",
-      "sha256": "377ffc004daec5f26f2db647a2344414afadc238e65397d1dc97ba9ba81670e1",
-      "bytes": 1057806
+      "sha256": "25276773362030d039f5d54749154b8795576cea19cfa24f8e346a422b84f2c5",
+      "bytes": 1101438
     },
     {
       "path": "rag/README.md",
@@ -1851,6 +1851,11 @@
       "path": "tools/build_delivery.py",
       "sha256": "65d4542593e317a10aeb824edfe88c2070864cd04cd6de0ad8d959c9cada2355",
       "bytes": 13775
+    },
+    {
+      "path": "tools/build_pdf_fiap.py",
+      "sha256": "a2c7f28610cc6057f0cc00aa04ce51d4c95913c16953ed0d7532bc7d153d72cb",
+      "bytes": 19636
     },
     {
       "path": "tools/cad/README.md",
